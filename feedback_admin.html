@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feedback Dashboard | CeritaKu Library</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{ margin:0; padding:0; box-sizing:border-box; font-family:'Poppins',sans-serif; }
+
+body{
+  background:linear-gradient(135deg,#ffd6e0,#d6f0ff);
+  min-height:100vh;
+  padding:40px 20px;
+}
+
+.container{
+  max-width:900px;
+  margin:0 auto;
+}
+
+/* HEADER */
+.header{
+  background:rgba(255,255,255,0.95);
+  border-radius:28px;
+  padding:36px 44px;
+  margin-bottom:28px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.08);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:16px;
+}
+.header-left h1{ font-size:30px; color:#ff4f8b; margin-bottom:4px; }
+.header-left p{ color:#888; font-size:14px; }
+.header-right{ display:flex; gap:12px; flex-wrap:wrap; }
+
+.btn{
+  padding:11px 22px;
+  border:none;
+  border-radius:50px;
+  font-size:14px;
+  font-weight:600;
+  cursor:pointer;
+  font-family:'Poppins',sans-serif;
+  transition:0.3s;
+  text-decoration:none;
+  display:inline-block;
+}
+.btn-pink{ background:#ff6fa5; color:white; }
+.btn-pink:hover{ background:#ff4f8b; transform:translateY(-2px); }
+.btn-red{ background:#ffe0e0; color:#cc3333; }
+.btn-red:hover{ background:#ffc0c0; }
+
+/* STATS */
+.stats{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  gap:18px;
+  margin-bottom:28px;
+}
+.stat-card{
+  background:white;
+  border-radius:22px;
+  padding:24px 28px;
+  box-shadow:0 8px 20px rgba(0,0,0,0.07);
+  text-align:center;
+}
+.stat-card .num{ font-size:40px; font-weight:700; color:#ff4f8b; }
+.stat-card .label{ font-size:13px; color:#888; margin-top:4px; }
+
+/* FILTER */
+.toolbar{
+  background:rgba(255,255,255,0.9);
+  border-radius:20px;
+  padding:18px 24px;
+  margin-bottom:22px;
+  display:flex;
+  gap:12px;
+  align-items:center;
+  flex-wrap:wrap;
+  box-shadow:0 5px 15px rgba(0,0,0,0.05);
+}
+.toolbar input{
+  flex:1;
+  min-width:200px;
+  padding:10px 16px;
+  border:2px solid #f0f0f0;
+  border-radius:50px;
+  font-size:14px;
+  font-family:'Poppins',sans-serif;
+  outline:none;
+  transition:0.3s;
+}
+.toolbar input:focus{ border-color:#ff9fc5; }
+
+/* FEEDBACK CARDS */
+.feedback-list{ display:flex; flex-direction:column; gap:16px; }
+
+.feedback-card{
+  background:white;
+  border-radius:22px;
+  padding:28px 32px;
+  box-shadow:0 8px 20px rgba(0,0,0,0.07);
+  transition:0.3s;
+  border-left:5px solid #ff6fa5;
+  animation:fadeIn 0.4s ease;
+}
+.feedback-card:hover{ transform:translateY(-3px); box-shadow:0 12px 28px rgba(0,0,0,0.1); }
+
+@keyframes fadeIn{
+  from{ opacity:0; transform:translateY(8px); }
+  to{ opacity:1; transform:translateY(0); }
+}
+
+.fc-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  margin-bottom:14px;
+  flex-wrap:wrap;
+  gap:8px;
+}
+.fc-name{ font-size:18px; font-weight:700; color:#444; }
+.fc-email{ font-size:13px; color:#aaa; margin-top:2px; }
+.fc-date{
+  font-size:12px;
+  color:#bbb;
+  background:#f8f8f8;
+  padding:5px 12px;
+  border-radius:20px;
+}
+.fc-message{
+  font-size:15px;
+  color:#555;
+  line-height:1.8;
+  background:#fafafa;
+  border-radius:14px;
+  padding:16px 20px;
+}
+
+/* EMPTY STATE */
+.empty{
+  text-align:center;
+  padding:80px 20px;
+  color:#ccc;
+}
+.empty .icon{ font-size:72px; margin-bottom:16px; }
+.empty p{ font-size:16px; }
+
+/* BACK */
+.back{ margin-bottom:24px; }
+.back a{
+  text-decoration:none;
+  color:#ff6fa5;
+  font-weight:600;
+  font-size:15px;
+  transition:0.3s;
+}
+.back a:hover{ color:#ff4f8b; }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <div class="back">
+    <a href="index.html">← Kembali ke Home</a>
+  </div>
+
+  <div class="header">
+    <div class="header-left">
+      <h1>💌 Feedback Dashboard</h1>
+      <p>Semua feedback & saran dari pengunjung CeritaKu Library</p>
+    </div>
+    <div class="header-right">
+      <button class="btn btn-red" onclick="clearAll()">🗑️ Hapus Semua</button>
+      <button class="btn btn-pink" onclick="exportCSV()">⬇️ Export CSV</button>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats">
+    <div class="stat-card">
+      <div class="num" id="statTotal">0</div>
+      <div class="label">Total Feedback</div>
+    </div>
+    <div class="stat-card">
+      <div class="num" id="statToday">0</div>
+      <div class="label">Masuk Hari Ini</div>
+    </div>
+    <div class="stat-card">
+      <div class="num" id="statWithEmail">0</div>
+      <div class="label">Ada Email</div>
+    </div>
+  </div>
+
+  <!-- SEARCH TOOLBAR -->
+  <div class="toolbar">
+    <input id="searchInput" type="text" placeholder="🔍 Cari nama, email, atau isi feedback..." oninput="renderList()">
+  </div>
+
+  <!-- LIST -->
+  <div class="feedback-list" id="feedbackList"></div>
+
+</div>
+
+<script>
+let allFeedbacks = [];
+
+function load() {
+  allFeedbacks = JSON.parse(localStorage.getItem('ceritaku_feedbacks') || '[]');
+  updateStats();
+  renderList();
+}
+
+function updateStats() {
+  const today = new Date().toLocaleDateString('id-ID', { dateStyle:'long' });
+  document.getElementById('statTotal').textContent = allFeedbacks.length;
+  document.getElementById('statToday').textContent = allFeedbacks.filter(f => f.date.startsWith(today)).length;
+  document.getElementById('statWithEmail').textContent = allFeedbacks.filter(f => f.email).length;
+}
+
+function renderList() {
+  const q = document.getElementById('searchInput').value.toLowerCase();
+  const list = document.getElementById('feedbackList');
+
+  const filtered = allFeedbacks.filter(f =>
+    f.name.toLowerCase().includes(q) ||
+    (f.email || '').toLowerCase().includes(q) ||
+    f.message.toLowerCase().includes(q)
+  );
+
+  if (filtered.length === 0) {
+    list.innerHTML = `
+      <div class="empty">
+        <div class="icon">📭</div>
+        <p>${allFeedbacks.length === 0 ? 'Belum ada feedback yang masuk.' : 'Tidak ada hasil yang cocok.'}</p>
+      </div>`;
+    return;
+  }
+
+  list.innerHTML = filtered.map(f => `
+    <div class="feedback-card">
+      <div class="fc-top">
+        <div>
+          <div class="fc-name">👤 ${escHtml(f.name)}</div>
+          <div class="fc-email">${f.email ? '📧 ' + escHtml(f.email) : '<span style="color:#ddd">Tidak ada email</span>'}</div>
+        </div>
+        <div class="fc-date">📅 ${escHtml(f.date)}</div>
+      </div>
+      <div class="fc-message">${escHtml(f.message)}</div>
+    </div>
+  `).join('');
+}
+
+function escHtml(str) {
+  return String(str)
+    .replace(/&/g,'&amp;')
+    .replace(/</g,'&lt;')
+    .replace(/>/g,'&gt;')
+    .replace(/"/g,'&quot;');
+}
+
+function clearAll() {
+  if (!confirm('Yakin hapus semua feedback? Tindakan ini tidak bisa dibatalkan.')) return;
+  localStorage.removeItem('ceritaku_feedbacks');
+  allFeedbacks = [];
+  updateStats();
+  renderList();
+}
+
+function exportCSV() {
+  if (allFeedbacks.length === 0) { alert('Belum ada data untuk diekspor.'); return; }
+  const rows = [['Nama','Email','Pesan','Tanggal']];
+  allFeedbacks.forEach(f => rows.push([f.name, f.email||'', f.message, f.date]));
+  const csv = rows.map(r => r.map(c => '"' + String(c).replace(/"/g,'""') + '"').join(',')).join('\n');
+  const blob = new Blob(['\uFEFF' + csv], { type:'text/csv;charset=utf-8;' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'feedback_ceritaku_' + new Date().toISOString().slice(0,10) + '.csv';
+  a.click();
+}
+
+load();
+</script>
+</body>
+</html>

@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>News & Announcements | CeritaKu Library</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins', sans-serif;
+  scroll-behavior:smooth;
+}
+
+body{
+  background: linear-gradient(135deg, #ffd6e0, #d6f0ff);
+  min-height:100vh;
+  overflow-x:hidden;
+  color:#555;
+  animation:fadeIn 1s ease;
+}
+
+@keyframes fadeIn{
+  from{ opacity:0; transform:translateY(10px); }
+  to{ opacity:1; transform:translateY(0); }
+}
+
+@keyframes float{
+  0%,100%{ transform:translateY(0px); }
+  50%{ transform:translateY(-15px); }
+}
+
+/* FLOATING ICON */
+.cloud{
+  position:fixed;
+  z-index:3;
+  pointer-events:none;
+  opacity:0.9;
+  animation:float 5s ease-in-out infinite;
+  filter:drop-shadow(0 8px 12px rgba(0,0,0,0.08));
+}
+.c1{ top:45px; left:35px; font-size:70px; }
+.c2{ top:180px; right:40px; font-size:65px; animation-delay:1s; }
+.c3{ bottom:120px; left:45px; font-size:58px; animation-delay:2s; }
+.c4{ bottom:100px; right:60px; font-size:52px; animation-delay:3s; }
+
+/* BUBBLE */
+.bubble{
+  position:fixed;
+  border-radius:50%;
+  background:rgba(255,255,255,0.28);
+  backdrop-filter:blur(4px);
+  z-index:1;
+  pointer-events:none;
+  animation:float 7s infinite ease-in-out;
+}
+.b1{ width:110px; height:110px; top:15%; left:10%; }
+.b2{ width:75px; height:75px; top:65%; right:14%; animation-delay:1s; }
+.b3{ width:140px; height:140px; bottom:4%; left:24%; animation-delay:2s; }
+
+/* NAVBAR */
+nav#ceritaku-nav{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:16px 50px;
+  position:sticky;
+  top:0;
+  z-index:9999;
+  background:rgba(255,255,255,0.92);
+  backdrop-filter:blur(12px);
+  box-shadow:0 3px 20px rgba(255,111,165,0.12);
+  flex-wrap:wrap;
+  gap:10px;
+}
+nav#ceritaku-nav .logo{
+  font-size:20px;
+  font-weight:700;
+  color:#ff6fa5;
+  text-decoration:none;
+}
+nav#ceritaku-nav .nav-links{
+  display:flex;
+  flex-wrap:wrap;
+  gap:5px;
+  align-items:center;
+}
+.cnav-link{
+  text-decoration:none;
+  padding:7px 13px;
+  border-radius:25px;
+  color:#555;
+  font-weight:500;
+  font-size:13px;
+  transition:background 0.25s, color 0.25s;
+}
+.cnav-link:hover, .cnav-link.active{
+  background:#ff6fa5;
+  color:white;
+}
+
+/* CONTAINER */
+.container{
+  width:90%;
+  max-width:1100px;
+  margin:auto;
+  padding:60px 0 40px;
+  position:relative;
+  z-index:5;
+}
+
+/* MAIN BOX */
+.box{
+  background:rgba(255,255,255,0.94);
+  border-radius:42px;
+  padding:60px;
+  box-shadow:0 14px 30px rgba(0,0,0,0.08);
+  backdrop-filter:blur(10px);
+}
+
+/* HERO */
+.hero{
+  text-align:center;
+  margin-bottom:60px;
+}
+.hero h1{
+  font-size:58px;
+  color:#ff4f8b;
+  margin-bottom:18px;
+}
+.hero p{
+  font-size:18px;
+  line-height:2;
+  max-width:700px;
+  margin:auto;
+  color:#666;
+}
+
+/* FILTER TABS */
+.filter-tabs{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-bottom:50px;
+}
+.tab-btn{
+  padding:10px 22px;
+  border:none;
+  border-radius:50px;
+  font-size:14px;
+  font-weight:600;
+  cursor:pointer;
+  transition:0.3s;
+  background:#f0f0f0;
+  color:#666;
+}
+.tab-btn.active, .tab-btn:hover{
+  background:#ff6fa5;
+  color:white;
+  transform:translateY(-2px);
+  box-shadow:0 6px 16px rgba(255,111,165,0.3);
+}
+
+/* FEATURED NEWS */
+.featured{
+  border-radius:32px;
+  overflow:hidden;
+  margin-bottom:40px;
+  position:relative;
+  background:#ffe66d;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  box-shadow:0 10px 30px rgba(0,0,0,0.08);
+  transition:0.3s;
+}
+.featured:hover{
+  transform:translateY(-6px);
+}
+.featured-image{
+  background: linear-gradient(135deg, #ffb3c1, #ffd6a5);
+  min-height:320px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:100px;
+  overflow:hidden;
+}
+.featured-image img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  min-height:320px;
+}
+.featured-content{
+  padding:45px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+.badge{
+  display:inline-block;
+  padding:7px 16px;
+  border-radius:50px;
+  font-size:12px;
+  font-weight:700;
+  margin-bottom:16px;
+  width:fit-content;
+}
+.badge-event{ background:#ffcad4; color:#c24d86; }
+.badge-update{ background:#b8e7ff; color:#227ca8; }
+.badge-announce{ background:#d7ffe5; color:#239062; }
+.badge-program{ background:#e4cfff; color:#7b4bc4; }
+
+.featured-content h2{
+  font-size:30px;
+  color:#ff4f8b;
+  margin-bottom:14px;
+  line-height:1.4;
+}
+.featured-content p{
+  font-size:16px;
+  line-height:1.9;
+  color:#555;
+  margin-bottom:20px;
+}
+.news-meta{
+  font-size:13px;
+  color:#888;
+  margin-bottom:18px;
+}
+.read-btn{
+  display:inline-block;
+  padding:12px 24px;
+  background:#ff6fa5;
+  color:white;
+  border-radius:30px;
+  font-size:14px;
+  font-weight:600;
+  text-decoration:none;
+  width:fit-content;
+  transition:0.3s;
+}
+.read-btn:hover{
+  background:#ff4f8b;
+  transform:translateX(4px);
+}
+
+/* NEWS GRID */
+.news-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(300px, 1fr));
+  gap:28px;
+  margin-bottom:50px;
+}
+
+/* NEWS CARD */
+.news-card{
+  border-radius:28px;
+  overflow:hidden;
+  box-shadow:0 8px 20px rgba(0,0,0,0.07);
+  transition:0.35s;
+  background:white;
+  cursor:pointer;
+}
+.news-card:hover{
+  transform:translateY(-10px);
+  box-shadow:0 16px 35px rgba(0,0,0,0.11);
+}
+.card-image{
+  height:180px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:65px;
+  overflow:hidden;
+}
+.card-image img{
+  width:100%;
+  height:180px;
+  object-fit:cover;
+}
+.bg1{ background:linear-gradient(135deg, #ffe66d, #ffd6a5); }
+.bg2{ background:linear-gradient(135deg, #ffc8dd, #ffd6e0); }
+.bg3{ background:linear-gradient(135deg, #b8e7ff, #d6f0ff); }
+.bg4{ background:linear-gradient(135deg, #d7ffe5, #b8e7ff); }
+.bg5{ background:linear-gradient(135deg, #e4cfff, #ffc8dd); }
+.bg6{ background:linear-gradient(135deg, #ffd6a5, #ffe66d); }
+
+.card-body{
+  padding:25px;
+}
+.card-body h3{
+  font-size:19px;
+  color:#ff4f8b;
+  margin-bottom:10px;
+  line-height:1.4;
+}
+.card-body p{
+  font-size:14px;
+  line-height:1.9;
+  color:#666;
+  margin-bottom:14px;
+}
+.card-footer{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.card-date{
+  font-size:12px;
+  color:#999;
+}
+.card-link{
+  font-size:13px;
+  font-weight:600;
+  color:#ff6fa5;
+  text-decoration:none;
+}
+.card-link:hover{
+  color:#ff2f74;
+}
+
+/* ANNOUNCEMENT STRIP */
+.announcement-strip{
+  background:linear-gradient(135deg, #ffe66d, #ffd6a5);
+  border-radius:24px;
+  padding:30px 35px;
+  margin-bottom:40px;
+  display:flex;
+  align-items:center;
+  gap:20px;
+  box-shadow:0 6px 16px rgba(0,0,0,0.06);
+}
+.strip-icon{ font-size:40px; }
+.strip-text h3{ font-size:20px; color:#9b7300; margin-bottom:6px; }
+.strip-text p{ font-size:15px; color:#7a6000; line-height:1.7; }
+
+/* BACK BUTTON */
+.back-wrapper{ margin-top:40px; text-align:left; }
+.back-btn{
+  display:inline-block;
+  text-decoration:none;
+  font-size:18px;
+  font-weight:600;
+  color:#ff4f8b;
+  transition:0.3s;
+}
+.back-btn:hover{ transform:translateX(-6px); color:#ff2f74; }
+
+/* FOOTER */
+.footer{
+  width:100%;
+  background:white;
+  padding:35px 20px;
+  text-align:center;
+  border-top:2px dashed #ffd5e4;
+  margin-top:40px;
+  box-shadow:0 -5px 15px rgba(0,0,0,0.03);
+}
+.footer p{ font-size:15px; color:#81797d; line-height:1.8; }
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .box{ padding:35px 20px; }
+  .hero h1{ font-size:40px; }
+  .featured{ grid-template-columns:1fr; }
+  .featured-image{ min-height:200px; font-size:70px; }
+  nav#ceritaku-nav{ padding:12px 20px; }
+  .cnav-link{ font-size:11px; padding:5px 9px; }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- FLOATING ICON -->
+<div class="cloud c1">☁️</div>
+<div class="cloud c2">🌈</div>
+<div class="cloud c3">⭐</div>
+<div class="cloud c4">🫧</div>
+
+<!-- BUBBLE -->
+<div class="bubble b1"></div>
+<div class="bubble b2"></div>
+<div class="bubble b3"></div>
+
+<!-- NAVBAR -->
+<nav id="ceritaku-nav">
+  <a href="index.html" class="logo" style="display:flex;align-items:center;gap:9px;text-decoration:none;">
+    <svg width="36" height="36" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"><path d="M10 14 Q20 10 30 13 L30 46 Q20 43 10 46 Z" fill="#FFF8F0" stroke="#E8C88A" stroke-width="1.2"/><path d="M50 14 Q40 10 30 13 L30 46 Q40 43 50 46 Z" fill="#FFF8F0" stroke="#E8C88A" stroke-width="1.2"/><path d="M10 46 Q30 50 50 46 L50 50 Q30 54 10 50 Z" fill="#F4A261"/><polygon points="20,18 21,15 22,18 25,18 23,20 24,23 21,21 18,23 19,20 17,18" fill="#FFD97D"/><path d="M37,17 Q38.5,15 40,17 Q41.5,15 43,17 Q44,19.5 40,22 Q36,19.5 37,17Z" fill="#E76F8A"/></svg>
+    <span style="font-family:Poppins,sans-serif;font-weight:700;font-size:20px;background:linear-gradient(to right,#ff6fa5,#ffd86f);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">CeritaKu</span>
+  </a>
+  <div class="nav-links">
+    <a href="index.html" class="cnav-link">🏠 Home</a>
+    <a href="profil.html" class="cnav-link">🌸 Profil</a>
+    <a href="struktur.html" class="cnav-link">🏛️ Struktur</a>
+    <a href="services.html" class="cnav-link">🧸 Services</a>
+    <a href="Koleksi.html" class="cnav-link">📚 Koleksi</a>
+    <a href="FAQ.html" class="cnav-link">❓ FAQ</a>
+    <a href="feedback.html" class="cnav-link">💌 Feedback</a>
+    <a href="contact.html" class="cnav-link">📞 Contact</a>
+    <a href="news.html" class="cnav-link active">📰 News</a>
+  </div>
+</nav>
+
+<div class="container">
+<div class="box">
+
+  <!-- HERO -->
+  <section class="hero">
+    <h1>📰 News & Announcements</h1>
+    <p>
+      Stay up to date with the latest events, activities, book arrivals,
+      and exciting programs happening at CeritaKu Library!
+    </p>
+  </section>
+
+  <!-- FILTER TABS -->
+  <div class="filter-tabs">
+    <button class="tab-btn active" onclick="filterNews('all', this)">🌟 All News</button>
+    <button class="tab-btn" onclick="filterNews('event', this)">🎉 Events</button>
+    <button class="tab-btn" onclick="filterNews('update', this)">📚 Library Updates</button>
+    <button class="tab-btn" onclick="filterNews('program', this)">🎨 Programs</button>
+    <button class="tab-btn" onclick="filterNews('announce', this)">📢 Announcements</button>
+  </div>
+
+  <!-- ANNOUNCEMENT STRIP -->
+  <div class="announcement-strip">
+    <div class="strip-icon">📢</div>
+    <div class="strip-text">
+      <h3>Weekend Storytelling Festival — Coming Soon!</h3>
+      <p>Join us this Saturday for a magical day of stories, games, and creative activities. Open for all children and families. Free entry!</p>
+    </div>
+  </div>
+
+  <!-- FEATURED NEWS -->
+  <div class="featured" data-category="event">
+    <div class="featured-image"><img src="news5.jpeg" alt="Storytelling Festival"></div>
+    <div class="featured-content">
+      <span class="badge badge-event">⭐ Featured Event</span>
+      <h2>Storytelling Festival Successfully Held!</h2>
+      <p>Hundreds of children joined our grand storytelling festival filled with interactive games, reading challenges, puppet shows, and exciting literacy activities for the whole family.</p>
+      <div class="news-meta">📅 May 10, 2026 &nbsp;•&nbsp; 👧 500+ Participants</div>
+      <a href="#" class="read-btn">Read More →</a>
+    </div>
+  </div>
+
+  <!-- NEWS GRID -->
+  <div class="news-grid" id="newsGrid">
+
+    <div class="news-card" data-category="update">
+      <div class="card-image bg1"><img src="news2.jpeg" alt="New Illustrated Books"></div>
+      <div class="card-body">
+        <span class="badge badge-update">Library Update</span>
+        <h3>New Illustrated Books Have Arrived!</h3>
+        <p>CeritaKu Library has added a fresh batch of fairy tales, educational comics, and colorful picture books for young readers to enjoy.</p>
+        <div class="card-footer">
+          <span class="card-date">📅 May 8, 2026</span>
+          <a href="#" class="card-link">Read →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="news-card" data-category="update">
+      <div class="card-image bg3"><img src="news3.jpeg" alt="Digital Reading Service"></div>
+      <div class="card-body">
+        <span class="badge badge-update">Library Update</span>
+        <h3>Digital Reading Service Now Expanded</h3>
+        <p>Children can now access more e-books, audio stories, and interactive digital content through our updated library system.</p>
+        <div class="card-footer">
+          <span class="card-date">📅 May 3, 2026</span>
+          <a href="#" class="card-link">Read →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="news-card" data-category="program">
+      <div class="card-image bg2"><img src="news4.jpeg" alt="Creative Reading Camp"></div>
+      <div class="card-body">
+        <span class="badge badge-program">Program</span>
+        <h3>Creative Reading Camp — Registration Open!</h3>
+        <p>Sign your little one up for our weekend Creative Reading Camp featuring storytelling, coloring activities, and collaborative learning.</p>
+        <div class="card-footer">
+          <span class="card-date">📅 April 28, 2026</span>
+          <a href="#" class="card-link">Read →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="news-card" data-category="event">
+      <div class="card-image bg4"><img src="news5.jpeg" alt="Guest Storyteller Visit"></div>
+      <div class="card-body">
+        <span class="badge badge-event">Event</span>
+        <h3>Guest Storyteller Visit — A Huge Success</h3>
+        <p>Children were amazed by our special guest storyteller session, featuring expressive performances and interactive story adventures.</p>
+        <div class="card-footer">
+          <span class="card-date">📅 April 20, 2026</span>
+          <a href="#" class="card-link">Read →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="news-card" data-category="announce">
+      <div class="card-image bg5"><img src="news7.jpeg" alt="Updated Library Opening Hours"></div>
+      <div class="card-body">
+        <span class="badge badge-announce">Announcement</span>
+        <h3>Updated Library Opening Hours</h3>
+        <p>Starting June 2026, CeritaKu Library will extend Saturday hours to 16.00 to serve more families on weekends.</p>
+        <div class="card-footer">
+          <span class="card-date">📅 April 15, 2026</span>
+          <a href="#" class="card-link">Read →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="news-card" data-category="program">
+      <div class="card-image bg6"><img src="news8.jpeg" alt="Art and Reading Day"></div>
+      <div class="card-body">
+        <span class="badge badge-program">Program</span>
+        <h3>Art & Reading Day — Monthly Activity</h3>
+        <p>Every first Sunday of the month, we hold an Art & Reading Day combining storytelling with creative art projects for children.</p>
+        <div class="card-footer">
+          <span class="card-date">📅 April 6, 2026</span>
+          <a href="#" class="card-link">Read →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="news-card" data-category="event">
+      <div class="card-image bg1"><img src="news9.jpeg" alt="National Reading Day"></div>
+      <div class="card-body">
+        <span class="badge badge-event">Event</span>
+        <h3>National Reading Day Celebration</h3>
+        <p>CeritaKu Library hosted a special reading day celebration with book giveaways, literacy games, and storytelling performances.</p>
+        <div class="card-footer">
+          <span class="card-date">📅 March 30, 2026</span>
+          <a href="#" class="card-link">Read →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="news-card" data-category="update">
+      <div class="card-image bg2"><img src="news6.jpeg" alt="Reading Corner Makeover"></div>
+      <div class="card-body">
+        <span class="badge badge-update">Library Update</span>
+        <h3>Reading Corner Gets a Colorful Makeover</h3>
+        <p>Our Reading Nest corner has been redesigned with new bean bags, murals, and cozy lighting for an even more magical reading experience.</p>
+        <div class="card-footer">
+          <span class="card-date">📅 March 22, 2026</span>
+          <a href="#" class="card-link">Read →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="news-card" data-category="announce">
+      <div class="card-image bg3"><img src="news10.jpeg" alt="Free Member Registration"></div>
+      <div class="card-body">
+        <span class="badge badge-announce">Announcement</span>
+        <h3>Free Member Registration — Limited Time!</h3>
+        <p>Join CeritaKu Library as a member for free this month and enjoy unlimited borrowing access, exclusive programs, and special perks.</p>
+        <div class="card-footer">
+          <span class="card-date">📅 March 10, 2026</span>
+          <a href="#" class="card-link">Read →</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- BACK BUTTON -->
+  <div class="back-wrapper">
+    <a href="index.html" class="back-btn">← Back to Home</a>
+  </div>
+
+</div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <p>✨ CeritaKu Library • Building Bright Little Minds ✨</p>
+</footer>
+
+<script>
+function filterNews(category, btn) {
+  // Update active tab
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+
+  // Filter cards
+  document.querySelectorAll('.news-card').forEach(card => {
+    if(category === 'all' || card.dataset.category === category) {
+      card.style.display = 'block';
+      card.style.animation = 'fadeIn 0.4s ease';
+    } else {
+      card.style.display = 'none';
+    }
+  });
+
+  // Featured news
+  const featured = document.querySelector('.featured');
+  if(category === 'all' || category === 'event') {
+    featured.style.display = 'grid';
+  } else {
+    featured.style.display = 'none';
+  }
+}
+</script>
+
+</body>
+</html>

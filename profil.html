@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Profile | CeritaKu Library</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* ================= RESET ================= */
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+
+background:
+linear-gradient(
+135deg,
+#ffd6e0,
+#d6f0ff
+);
+
+min-height:100vh;
+overflow-x:hidden;
+position:relative;
+color:#555;
+
+}
+
+/* ================= ANIMATION ================= */
+
+@keyframes fadeIn{
+
+from{
+opacity:0;
+transform:translateY(15px);
+}
+
+to{
+opacity:1;
+transform:translateY(0);
+}
+
+}
+
+@keyframes float{
+
+0%,100%{
+transform:translateY(0px);
+}
+
+50%{
+transform:translateY(-15px);
+}
+
+}
+
+/* ================= FLOATING ICON ================= */
+
+.cloud{
+
+position:fixed;
+z-index:1;
+pointer-events:none;
+
+opacity:0.8;
+
+animation:float 5s ease-in-out infinite;
+
+filter:
+drop-shadow(0 8px 12px rgba(0,0,0,0.08));
+
+}
+
+.c1{
+top:40px;
+left:30px;
+font-size:70px;
+}
+
+.c2{
+top:170px;
+right:35px;
+font-size:60px;
+animation-delay:1s;
+}
+
+.c3{
+bottom:130px;
+left:40px;
+font-size:55px;
+animation-delay:2s;
+}
+
+.c4{
+bottom:90px;
+right:60px;
+font-size:50px;
+animation-delay:3s;
+}
+
+/* ================= BUBBLE ================= */
+
+.bubble{
+
+position:fixed;
+
+border-radius:50%;
+
+background:rgba(255,255,255,0.25);
+
+backdrop-filter:blur(5px);
+
+pointer-events:none;
+
+z-index:0;
+
+animation:float 7s ease-in-out infinite;
+
+}
+
+.b1{
+width:110px;
+height:110px;
+top:15%;
+left:10%;
+}
+
+.b2{
+width:70px;
+height:70px;
+top:65%;
+right:12%;
+animation-delay:1s;
+}
+
+.b3{
+width:140px;
+height:140px;
+bottom:5%;
+left:22%;
+animation-delay:2s;
+}
+
+/* ================= CONTAINER ================= */
+
+.container{
+
+width:90%;
+max-width:1200px;
+
+margin:auto;
+
+padding:70px 0;
+
+position:relative;
+z-index:5;
+
+animation:fadeIn 1s ease;
+
+}
+
+/* ================= MAIN BOX ================= */
+
+.box{
+
+background:rgba(255,255,255,0.94);
+
+backdrop-filter:blur(10px);
+
+border-radius:42px;
+
+padding:70px 60px;
+
+box-shadow:
+0 15px 35px rgba(0,0,0,0.08);
+
+}
+
+/* ================= HERO ================= */
+
+.hero{
+
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+
+gap:60px;
+align-items:center;
+
+margin-bottom:110px;
+
+}
+
+.hero-text h1{
+
+font-size:64px;
+line-height:1.2;
+
+margin-bottom:22px;
+
+color:#ff4f8b;
+
+}
+
+.hero-text p{
+
+font-size:18px;
+line-height:2;
+
+color:#5f5f5f;
+
+max-width:560px;
+
+}
+
+.hero-btn{
+
+display:inline-block;
+
+margin-top:30px;
+
+padding:16px 36px;
+
+border-radius:18px;
+
+background:#ff9fc5;
+
+color:white;
+
+text-decoration:none;
+
+font-weight:600;
+font-size:17px;
+
+transition:0.3s;
+
+box-shadow:
+0 8px 18px rgba(255,159,197,0.3);
+
+}
+
+.hero-btn:hover{
+
+background:#ff6fa5;
+
+transform:translateY(-5px);
+
+}
+
+.hero-image{
+
+position:relative;
+
+}
+
+.hero-image::after{
+
+content:"⭐";
+
+position:absolute;
+
+top:-12px;
+right:-10px;
+
+font-size:45px;
+
+opacity:0.3;
+
+}
+
+.hero-image img{
+
+width:100%;
+
+border-radius:35px;
+
+display:block;
+
+box-shadow:
+0 12px 28px rgba(0,0,0,0.1);
+
+}
+
+/* ================= SECTION TITLE ================= */
+
+.section-title{
+
+text-align:center;
+
+margin-bottom:55px;
+
+}
+
+.section-title h2{
+
+font-size:44px;
+
+margin-bottom:15px;
+
+color:#ff5f98;
+
+}
+
+.section-title p{
+
+font-size:18px;
+
+line-height:1.9;
+
+max-width:760px;
+
+margin:auto;
+
+color:#666;
+
+}
+
+/* ================= ABOUT GRID ================= */
+
+.about-grid{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+
+gap:30px;
+
+margin-bottom:100px;
+
+}
+
+/* ================= ABOUT CARD ================= */
+
+.about-card{
+
+padding:40px 35px;
+
+border-radius:30px;
+
+position:relative;
+overflow:hidden;
+
+transition:0.35s;
+
+box-shadow:
+0 8px 18px rgba(0,0,0,0.05);
+
+}
+
+.about-card:hover{
+
+transform:translateY(-8px);
+
+}
+
+.about-card::before{
+
+position:absolute;
+
+top:15px;
+right:18px;
+
+font-size:38px;
+
+opacity:0.15;
+
+}
+
+.about-card:nth-child(1)::before{
+content:"🌸";
+}
+
+.about-card:nth-child(2)::before{
+content:"🌈";
+}
+
+.about-card:nth-child(3)::before{
+content:"✨";
+}
+
+/* CARD COLORS */
+
+.about-card:nth-child(1){
+background:#ffe66d;
+}
+
+.about-card:nth-child(2){
+background:#ffc8dd;
+}
+
+.about-card:nth-child(3){
+background:#b8e7ff;
+}
+
+/* ICON */
+
+.card-icon{
+
+font-size:52px;
+
+margin-bottom:18px;
+
+display:block;
+
+}
+
+/* TEXT */
+
+.about-card h3{
+
+font-size:27px;
+
+margin-bottom:18px;
+
+color:#444;
+
+}
+
+.about-card p,
+.about-card li{
+
+font-size:16px;
+
+line-height:1.9;
+
+color:#4f4f4f;
+
+}
+
+.about-card ul{
+
+padding-left:20px;
+
+}
+
+/* ================= ORGANIZATION ================= */
+
+.organization-wrapper{
+
+background:white;
+
+padding:60px;
+
+border-radius:35px;
+
+margin-bottom:100px;
+
+box-shadow:
+0 8px 18px rgba(0,0,0,0.05);
+
+position:relative;
+
+overflow:hidden;
+
+}
+
+.organization-wrapper::before{
+
+content:"🏛";
+
+position:absolute;
+
+top:20px;
+right:25px;
+
+font-size:55px;
+
+opacity:0.1;
+
+}
+
+.structure-box{
+
+margin-top:35px;
+
+width:100%;
+
+padding:30px;
+
+border:3px dashed #ffc3d9;
+
+border-radius:28px;
+
+background:
+linear-gradient(
+135deg,
+#fff7fa,
+#fffdf8
+);
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+}
+
+.structure-box img{
+
+width:100%;
+max-width:900px;
+
+border-radius:18px;
+
+display:block;
+
+}
+
+/* ================= VALUES ================= */
+
+.values-wrapper{
+
+background:white;
+
+border-radius:35px;
+
+padding:60px;
+
+box-shadow:
+0 8px 18px rgba(0,0,0,0.05);
+
+position:relative;
+
+}
+
+.values-wrapper::before{
+
+content:"🫧";
+
+position:absolute;
+
+top:20px;
+right:25px;
+
+font-size:50px;
+
+opacity:0.12;
+
+}
+
+/* ================= FEATURE GRID ================= */
+
+.feature-grid{
+
+display:grid;
+
+grid-template-columns:repeat(2,320px);
+
+justify-content:center;
+
+gap:35px;
+
+margin-top:50px;
+
+}
+
+/* ================= FEATURE BOX ================= */
+
+.feature-box{
+
+min-height:230px;
+
+padding:35px 28px;
+
+border-radius:28px;
+
+text-align:center;
+
+position:relative;
+overflow:hidden;
+
+transition:0.3s;
+
+display:flex;
+flex-direction:column;
+justify-content:center;
+
+box-shadow:
+0 6px 16px rgba(0,0,0,0.05);
+
+}
+
+.feature-box:hover{
+
+transform:translateY(-8px);
+
+}
+
+.feature-box::after{
+
+content:"⭐";
+
+position:absolute;
+
+top:14px;
+right:16px;
+
+font-size:28px;
+
+opacity:0.15;
+
+}
+
+/* COLORS */
+
+.feature-box:nth-child(1){
+background:#fff0b5;
+}
+
+.feature-box:nth-child(2){
+background:#ffd8f0;
+}
+
+.feature-box:nth-child(3){
+background:#cde7ff;
+}
+
+.feature-box:nth-child(4){
+background:#d7ffe5;
+}
+
+/* ICON */
+
+.feature-icon{
+
+font-size:55px;
+
+margin-bottom:18px;
+
+}
+
+/* TEXT */
+
+.feature-box h4{
+
+font-size:25px;
+
+margin-bottom:14px;
+
+color:#444;
+
+}
+
+.feature-box p{
+
+font-size:16px;
+
+line-height:1.9;
+
+color:#555;
+
+}
+
+/* ================= BACK BUTTON ================= */
+
+.back-wrapper{
+
+margin-top:60px;
+
+text-align:left;
+
+}
+
+.back-btn{
+
+display:inline-block;
+
+text-decoration:none;
+
+font-size:18px;
+font-weight:600;
+
+color:#ff4f8b;
+
+transition:0.3s;
+
+}
+
+.back-btn:hover{
+
+transform:translateX(-5px);
+
+color:#ff2f74;
+
+}
+
+/* ================= FOOTER ================= */
+
+.footer{
+
+width:100%;
+
+background:white;
+
+padding:40px 20px;
+
+text-align:center;
+
+border-top:2px dashed #ffd5e4;
+
+margin-top:45px;
+
+box-shadow:
+0 -5px 15px rgba(0,0,0,0.03);
+
+}
+
+.footer p{
+
+font-size:15px;
+
+line-height:1.8;
+
+color:#81797d;
+
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:900px){
+
+.container{
+width:92%;
+}
+
+.box{
+padding:40px 25px;
+}
+
+.hero{
+grid-template-columns:1fr;
+text-align:center;
+gap:40px;
+}
+
+.hero-text h1{
+font-size:46px;
+}
+
+.section-title h2{
+font-size:36px;
+}
+
+.organization-wrapper,
+.values-wrapper{
+padding:35px 25px;
+}
+
+.feature-grid{
+
+grid-template-columns:1fr;
+
+}
+
+.feature-box{
+
+width:100%;
+
+}
+
+.cloud{
+font-size:50px !important;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- FLOATING ICON -->
+
+<div class="cloud c1">☁️</div>
+<div class="cloud c2">🌈</div>
+<div class="cloud c3">⭐</div>
+<div class="cloud c4">🫧</div>
+
+<!-- BUBBLE -->
+
+<div class="bubble b1"></div>
+<div class="bubble b2"></div>
+<div class="bubble b3"></div>
+
+<!-- MAIN -->
+
+<div class="container">
+
+<div class="box">
+
+<!-- HERO -->
+
+<section class="hero">
+
+<div class="hero-text">
+
+<h1>
+Our Profile
+</h1>
+
+<p>
+CeritaKu Library adalah joyful little sanctuary where children can discover the magic of stories, nurture their imagination, build confidence, dan menumbuhkan rasa cinta membaca sejak dini melalui pengalaman belajar yang playful, warm, dan meaningful.
+</p>
+
+<a href="#profile" class="hero-btn">
+Discover More
+</a>
+
+</div>
+
+<div class="hero-image">
+
+<img
+src="https://images.unsplash.com/photo-1516627145497-ae6968895b74?q=80&w=1200&auto=format&fit=crop"
+alt="Kids Library">
+
+</div>
+
+</section>
+
+<!-- PROFILE -->
+
+<section id="profile">
+
+<div class="section-title">
+
+<h2>
+A Place Full of Stories & Smiles
+</h2>
+
+<p>
+Every corner of CeritaKu Library dirancang untuk membuat anak-anak merasa nyaman, inspired, curious, dan excited dalam menjelajahi dunia literasi melalui magical reading experiences.
+</p>
+
+</div>
+
+<div class="about-grid">
+
+<div class="about-card">
+
+<span class="card-icon">🌸</span>
+
+<h3>
+Our Vision
+</h3>
+
+<p>
+Menjadi children's library yang playful, inspiring, dan educational dalam mendukung creativity, literacy growth, curiosity, dan joyful learning untuk setiap anak.
+</p>
+
+</div>
+
+<div class="about-card">
+
+<span class="card-icon">🌈</span>
+
+<h3>
+Our Mission
+</h3>
+
+<ul>
+
+<li>
+Menciptakan child-friendly literacy spaces yang nyaman dan welcoming.
+</li>
+
+<li>
+Encourage positive reading habits melalui aktivitas interaktif.
+</li>
+
+<li>
+Mendukung imagination, confidence, curiosity, dan creativity anak-anak.
+</li>
+
+<li>
+Turning learning moments into meaningful and joyful adventures.
+</li>
+
+</ul>
+
+</div>
+
+<div class="about-card">
+
+<span class="card-icon">✨</span>
+
+<h3>
+What Makes CeritaKu Special
+</h3>
+
+<p>
+Mulai dari storytelling sessions, creative workshops, colorful reading corners, hingga literacy games — every experience dibuat untuk membantu anak-anak menghubungkan belajar dengan happiness, curiosity, dan imagination.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ORGANIZATION STRUCTURE -->
+
+<section class="organization-wrapper">
+
+<div class="section-title">
+
+<h2>
+Organization Structure
+</h2>
+
+<p>
+This organizational structure has been carefully designed berdasarkan strengths dan capabilities dari human resources CeritaKu Library, while still aligned with our vision and mission.
+</p>
+
+</div>
+
+<div class="structure-box">
+
+<img src="struktur_tim.png" alt="Organization Structure">
+
+</div>
+
+</section>
+
+<!-- VALUES -->
+
+<section id="values">
+
+<div class="values-wrapper">
+
+<div class="section-title">
+
+<h2>
+Little Values We Grow Together
+</h2>
+
+<p>
+Setiap pengalaman kecil di CeritaKu Library dirancang untuk membantu anak-anak tumbuh dengan creativity, confidence, curiosity, dan happiness.
+</p>
+
+</div>
+
+<div class="feature-grid">
+
+<div class="feature-box">
+
+<div class="feature-icon">🎨</div>
+
+<h4>
+Creativity
+</h4>
+
+<p>
+Helping children express imagination melalui stories, arts, dan berbagai creative activities yang fun dan inspiring.
+</p>
+
+</div>
+
+<div class="feature-box">
+
+<div class="feature-icon">🌟</div>
+
+<h4>
+Confidence
+</h4>
+
+<p>
+Encouraging children untuk berani mengeksplorasi ide, mencoba hal baru, dan belajar dengan percaya diri.
+</p>
+
+</div>
+
+<div class="feature-box">
+
+<div class="feature-icon">🔍</div>
+
+<h4>
+Curiosity
+</h4>
+
+<p>
+Building children's curiosity through magical stories, discovery moments, dan meaningful literacy adventures.
+</p>
+
+</div>
+
+<div class="feature-box">
+
+<div class="feature-icon">😊</div>
+
+<h4>
+Happiness
+</h4>
+
+<p>
+Creating joyful learning experiences where every child can feel happy, comfortable, dan emotionally connected.
+</p>
+
+</div>
+
+</div>
+
+<div class="back-wrapper">
+
+<a href="index.html" class="back-btn">
+← Back to Home
+</a>
+
+</div>
+
+</div>
+
+</section>
+
+</div>
+
+</div>
+
+<!-- FOOTER -->
+
+<footer class="footer">
+
+<p>
+✨ CeritaKu Library — Building Bright Little Minds Through Stories & Imagination ✨
+</p>
+
+</footer>
+
+</body>
+
+</html>

@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Services | CeritaKu Library</title>
+
+  <!-- GOOGLE FONT -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    html{
+      scroll-behavior:smooth;
+    }
+
+    body{
+      font-family:'Poppins', sans-serif;
+      background:linear-gradient(to bottom,#fff8fb,#fffdf4);
+      overflow-x:hidden;
+      color:#5f575b;
+    }
+
+    /* ================= HERO ================= */
+
+    .hero{
+      min-height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+      padding:100px 10%;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .hero-content{
+      max-width:900px;
+      position:relative;
+      z-index:2;
+    }
+
+    .hero h1{
+      font-size:88px;
+      line-height:1.1;
+      font-weight:700;
+      margin-bottom:25px;
+      color:#ff5f98;
+    }
+
+    .hero h1 span{
+      color:#ffcf4a;
+    }
+
+    .hero p{
+      font-size:18px;
+      line-height:2;
+      color:#70696c;
+      margin-bottom:40px;
+    }
+
+    .hero-btn{
+      display:inline-block;
+      padding:18px 38px;
+      border-radius:60px;
+      text-decoration:none;
+      background:linear-gradient(to right,#ff78ab,#ffd84d);
+      color:white;
+      font-weight:600;
+      box-shadow:0 12px 25px rgba(255,140,180,0.25);
+      transition:0.3s;
+    }
+
+    .hero-btn:hover{
+      transform:translateY(-6px);
+    }
+
+    /* SHAPES */
+
+    .shape{
+      position:absolute;
+      border-radius:50%;
+      opacity:0.45;
+    }
+
+    .shape1{
+      width:250px;
+      height:250px;
+      background:#ffc9dc;
+      top:-60px;
+      left:-60px;
+    }
+
+    .shape2{
+      width:180px;
+      height:180px;
+      background:#ffe57c;
+      top:130px;
+      right:-40px;
+    }
+
+    .shape3{
+      width:120px;
+      height:120px;
+      background:#ffd2e2;
+      bottom:80px;
+      left:12%;
+    }
+
+    .shape4{
+      width:90px;
+      height:90px;
+      background:#ffe48c;
+      bottom:120px;
+      right:10%;
+    }
+
+    /* ================= TITLE ================= */
+
+    .section-title{
+      text-align:center;
+      padding:0 10%;
+      margin-bottom:80px;
+    }
+
+    .section-title h2{
+      font-size:60px;
+      color:#ff5f98;
+      margin-bottom:18px;
+      font-weight:700;
+    }
+
+    .section-title p{
+      max-width:850px;
+      margin:auto;
+      line-height:2;
+      font-size:17px;
+      color:#746b6f;
+    }
+
+    /* ================= SERVICES ================= */
+
+    .services{
+      width:90%;
+      max-width:1400px;
+      margin:auto;
+      display:flex;
+      flex-direction:column;
+      gap:55px;
+      padding-bottom:100px;
+    }
+
+    .service-card{
+      display:flex;
+      align-items:center;
+      gap:50px;
+      padding:40px;
+      border-radius:42px;
+      position:relative;
+      overflow:hidden;
+      transition:0.4s ease;
+      box-shadow:0 18px 40px rgba(255,192,203,0.18);
+    }
+
+    .service-card:hover{
+      transform:translateY(-10px);
+    }
+
+    .reverse{
+      flex-direction:row-reverse;
+    }
+
+    .service-card::before{
+      content:'';
+      position:absolute;
+      width:230px;
+      height:230px;
+      border-radius:50%;
+      background:rgba(255,255,255,0.28);
+      top:-70px;
+      right:-70px;
+    }
+
+    .service-image{
+      flex:1;
+      position:relative;
+      z-index:2;
+    }
+
+    .service-image img{
+      width:100%;
+      height:440px;
+      object-fit:cover;
+      border-radius:32px;
+    }
+
+    .service-content{
+      flex:1;
+      position:relative;
+      z-index:2;
+    }
+
+    .number{
+      position:absolute;
+      top:-25px;
+      right:0;
+      font-size:95px;
+      font-weight:700;
+      color:rgba(255,255,255,0.45);
+    }
+
+    .mini-tag{
+      display:inline-block;
+      padding:9px 18px;
+      border-radius:50px;
+      background:white;
+      color:#ff5f98;
+      font-size:13px;
+      font-weight:600;
+      margin-bottom:18px;
+    }
+
+    .service-content h3{
+      font-size:45px;
+      color:#ff4f8f;
+      margin-bottom:20px;
+      font-weight:700;
+    }
+
+    .main-desc{
+      line-height:2;
+      font-size:15px;
+      color:#5e575a;
+      margin-bottom:28px;
+    }
+
+    .service-details{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:18px;
+      margin-bottom:25px;
+    }
+
+    .detail-box{
+      background:rgba(255,255,255,0.55);
+      backdrop-filter:blur(10px);
+      padding:22px;
+      border-radius:24px;
+      box-shadow:0 8px 18px rgba(255,192,203,0.15);
+    }
+
+    .detail-box h4{
+      color:#ff4f8f;
+      margin-bottom:12px;
+      font-size:16px;
+    }
+
+    .detail-box p{
+      font-size:14px;
+      line-height:1.9;
+      color:#655d60;
+    }
+
+    .features{
+      display:flex;
+      flex-wrap:wrap;
+      gap:12px;
+    }
+
+    .features span{
+      background:white;
+      padding:10px 18px;
+      border-radius:50px;
+      color:#ff4f8f;
+      font-size:14px;
+      box-shadow:0 5px 10px rgba(255,192,203,0.12);
+    }
+
+    /* ================= CARD COLORS ================= */
+
+    .card1{
+      background:#ffc8dc;
+    }
+
+    .card2{
+      background:#ffe68d;
+    }
+
+    .card3{
+      background:#ffd4b0;
+    }
+
+    .card4{
+      background:#e5cbff;
+    }
+
+    .card5{
+      background:#c9ffd8;
+    }
+
+    .card6{
+      background:#cbeeff;
+    }
+
+    .card7{
+      background:#ffe1ba;
+    }
+	/* back home */
+.back-home button:hover{
+
+background:#ff4f8b;
+transform:scale(1.03);
+
+}
+
+.back-btn{
+
+display:inline-block;
+
+margin-top:25px;
+
+text-decoration:none;
+
+color:#ff4f8b;
+font-weight:600;
+}
+
+    /* ================= FOOTER ================= */
+
+    footer{
+      text-align:center;
+      padding:35px;
+      background:white;
+      border-top:2px dashed #ffd5e4;
+      color:#81797d;
+      font-size:15px;
+    }
+
+    /* ================= RESPONSIVE ================= */
+
+    @media(max-width:950px){
+
+      .service-card,
+      .reverse{
+        flex-direction:column;
+      }
+
+      .hero h1{
+        font-size:58px;
+      }
+
+      .section-title h2{
+        font-size:42px;
+      }
+
+      .service-content h3{
+        font-size:36px;
+      }
+
+      .service-image img{
+        height:320px;
+      }
+
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+<nav style="display:flex;justify-content:space-between;align-items:center;padding:16px 50px;position:sticky;top:0;z-index:1000;background:rgba(255,255,255,0.92);backdrop-filter:blur(12px);box-shadow:0 3px 20px rgba(255,111,165,0.1);">
+  <a href="index.html" style="display:flex;align-items:center;gap:9px;text-decoration:none;">
+    <svg width="36" height="36" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"><path d="M10 14 Q20 10 30 13 L30 46 Q20 43 10 46 Z" fill="#FFF8F0" stroke="#E8C88A" stroke-width="1.2"/><path d="M50 14 Q40 10 30 13 L30 46 Q40 43 50 46 Z" fill="#FFF8F0" stroke="#E8C88A" stroke-width="1.2"/><path d="M10 46 Q30 50 50 46 L50 50 Q30 54 10 50 Z" fill="#F4A261"/><polygon points="20,18 21,15 22,18 25,18 23,20 24,23 21,21 18,23 19,20 17,18" fill="#FFD97D"/><path d="M37,17 Q38.5,15 40,17 Q41.5,15 43,17 Q44,19.5 40,22 Q36,19.5 37,17Z" fill="#E76F8A"/></svg>
+    <span style="font-family:Poppins,sans-serif;font-weight:700;font-size:20px;background:linear-gradient(to right,#ff6fa5,#ffd86f);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">CeritaKu</span>
+  </a>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;">
+    <a href="index.html" style="text-decoration:none;padding:8px 14px;border-radius:28px;color:#555;font-weight:500;font-size:13px;transition:0.3s;"><!-- HERO -->Home</a>
+    <a href="Koleksi.html" style="text-decoration:none;padding:8px 14px;border-radius:28px;color:#555;font-weight:500;font-size:13px;"><!-- HERO -->Koleksi</a>
+    <a href="news.html" style="text-decoration:none;padding:8px 14px;border-radius:28px;color:#555;font-weight:500;font-size:13px;"><!-- HERO -->News</a>
+    <a href="register_member.html" style="text-decoration:none;padding:8px 14px;border-radius:28px;background:#ff6fa5;color:white;font-weight:500;font-size:13px;"><!-- HERO -->Register</a>
+  </div>
+</nav>
+<!-- HERO -->
+
+  <section class="hero">
+
+    <div class="shape shape1"></div>
+    <div class="shape shape2"></div>
+    <div class="shape shape3"></div>
+    <div class="shape shape4"></div>
+
+    <div class="hero-content">
+
+      <h1>Explore Our <span>Magical Services</span></h1>
+
+      <p>
+        Step into a world where stories come alive and learning becomes 
+    an exciting adventure. Our library offers playful and interactive 
+    services designed especially for children, from imaginative 
+    storytelling sessions and colorful reading corners to creative 
+    workshops, multimedia activities, and fun outdoor literacy games. 
+    Every experience is created to spark curiosity, build creativity, 
+    and make reading a magical part of every child’s journey. ✨
+      </p>
+
+      <a href="#services" class="hero-btn">
+        Explore Services
+      </a>
+
+    </div>
+
+  </section>
+
+  <!-- SERVICES -->
+
+	<section class="services" id="services">
+
+
+    <!-- 1 -->
+
+    <div class="service-card card1">
+
+      <div class="service-image">
+        <img src="https://images.unsplash.com/photo-1516627145497-ae6968895b74?q=80&w=1200&auto=format&fit=crop">
+      </div>
+
+      <div class="service-content">
+
+        <div class="number">01</div>
+
+        <div class="mini-tag">Kids Favorite Program</div>
+
+        <h3>Story Hour</h3>
+
+        <p class="main-desc">
+          Story Hour is one of our most exciting literacy programs where children
+          can explore magical stories through interactive storytelling sessions,
+          songs, role-playing activities, and fun games that improve creativity,
+          imagination, listening skills, and confidence.
+        </p>
+
+        <div class="service-details">
+
+          <div class="detail-box">
+            <h4>Interactive Storytelling</h4>
+            <p>
+              Librarians use expressive storytelling, props, and games
+              to make every story feel alive and engaging.
+            </p>
+          </div>
+
+          <div class="detail-box">
+            <h4>Character Building</h4>
+            <p>
+              Children learn positive values such as kindness,
+              teamwork, empathy, and friendship.
+            </p>
+          </div>
+
+        </div>
+
+        <div class="features">
+          <span>📚 Storytelling</span>
+          <span>🎭 Roleplay</span>
+          <span>🎶 Fun Songs</span>
+          <span>✨ Imagination</span>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- 2 -->
+
+    <div class="service-card card2 reverse">
+
+      <div class="service-image">
+        <img src="https://images.unsplash.com/photo-1516979187457-637abb4f9353?q=80&w=1200&auto=format&fit=crop">
+      </div>
+
+      <div class="service-content">
+
+        <div class="number">02</div>
+
+        <div class="mini-tag">Cozy Reading Space</div>
+
+        <h3>Reading Nest</h3>
+
+        <p class="main-desc">
+          Reading Nest is a peaceful and cozy corner designed to help children
+          enjoy reading comfortably while exploring books independently
+          in a calm and welcoming atmosphere.
+        </p>
+
+        <div class="service-details">
+
+          <div class="detail-box">
+            <h4>Comfortable Reading Area</h4>
+            <p>
+              Soft seating, colorful shelves, and warm lighting create
+              a relaxing reading experience.
+            </p>
+          </div>
+
+          <div class="detail-box">
+            <h4>Independent Learning</h4>
+            <p>
+              Children can develop focus, concentration,
+              and reading confidence at their own pace.
+            </p>
+          </div>
+
+        </div>
+
+        <div class="features">
+          <span>☁️ Cozy Space</span>
+          <span>📖 Quiet Reading</span>
+          <span>🧸 Kid Friendly</span>
+          <span>💡 Relaxing Area</span>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- 3 -->
+
+    <div class="service-card card3">
+
+      <div class="service-image">
+        <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1200&auto=format&fit=crop">
+      </div>
+
+      <div class="service-content">
+
+        <div class="number">03</div>
+
+        <div class="mini-tag">Creativity & Arts</div>
+
+        <h3>Creative Studio</h3>
+
+        <p class="main-desc">
+          Creative Studio is a colorful activity room where children can express
+          their imagination through drawing, coloring, crafts, and literacy-based
+          creative projects in a fun environment.
+        </p>
+
+        <div class="service-details">
+
+          <div class="detail-box">
+            <h4>Hands-On Activities</h4>
+            <p>
+              Fun creative projects help children improve motor skills
+              and self-expression.
+            </p>
+          </div>
+
+          <div class="detail-box">
+            <h4>Creative Exploration</h4>
+            <p>
+              Children create artwork inspired by stories,
+              adventures, and imaginative ideas.
+            </p>
+          </div>
+
+        </div>
+
+        <div class="features">
+          <span>🎨 Arts & Crafts</span>
+          <span>🖍️ Coloring</span>
+          <span>🌈 Creativity</span>
+          <span>📚 Literacy Fun</span>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- 4 -->
+
+    <div class="service-card card4 reverse">
+
+      <div class="service-image">
+        <img src="https://images.unsplash.com/photo-1588072432836-e10032774350?q=80&w=1200&auto=format&fit=crop">
+      </div>
+
+      <div class="service-content">
+
+        <div class="number">04</div>
+
+        <div class="mini-tag">Interactive Multimedia Room</div>
+
+        <h3>Digital Tales</h3>
+
+        <p class="main-desc">
+          Digital Tales introduces children to modern learning experiences
+          through educational animations, interactive e-books,
+          storytelling videos, and multimedia literacy activities.
+        </p>
+
+        <div class="service-details">
+
+          <div class="detail-box">
+            <h4>Educational Entertainment</h4>
+            <p>
+              Children enjoy carefully selected educational videos
+              and inspiring storytelling animations.
+            </p>
+          </div>
+
+          <div class="detail-box">
+            <h4>Digital Literacy</h4>
+            <p>
+              Interactive multimedia activities help children
+              explore technology positively and creatively.
+            </p>
+          </div>
+
+        </div>
+
+        <div class="features">
+          <span>🎥 Videos</span>
+          <span>📱 E-Books</span>
+          <span>🎧 Audio Stories</span>
+          <span>🌟 Multimedia</span>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- 5 -->
+
+    <div class="service-card card5">
+
+      <div class="service-image">
+        <img src="https://images.unsplash.com/photo-1521587760476-6c12a4b040da?q=80&w=1200&auto=format&fit=crop">
+      </div>
+
+      <div class="service-content">
+
+        <div class="number">05</div>
+
+        <div class="mini-tag">Easy Book Borrowing</div>
+
+        <h3>Circulation Service</h3>
+
+        <p class="main-desc">
+          Our circulation service makes borrowing and returning books simple,
+          enjoyable, and child-friendly while encouraging reading responsibility
+          and library engagement.
+        </p>
+
+        <div class="service-details">
+
+          <div class="detail-box">
+            <h4>Easy Borrowing System</h4>
+            <p>
+              Children can borrow books safely and independently
+              with librarian guidance and support.
+            </p>
+          </div>
+
+          <div class="detail-box">
+            <h4>Book Recommendations</h4>
+            <p>
+              Librarians help children discover books based on
+              their interests and reading level.
+            </p>
+          </div>
+
+        </div>
+
+        <div class="features">
+          <span>📚 Borrow Books</span>
+          <span>💖 Friendly Service</span>
+          <span>✨ Reading Support</span>
+          <span>🔄 Easy Return</span>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- 6 -->
+
+    <div class="service-card card6 reverse">
+
+      <div class="service-image">
+        <img src="https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?q=80&w=1200&auto=format&fit=crop">
+      </div>
+
+      <div class="service-content">
+
+        <div class="number">06</div>
+
+        <div class="mini-tag">Inclusive Reading Space</div>
+
+        <h3>Sensory Support</h3>
+
+        <p class="main-desc">
+          Sensory Support provides a calm and sensory-friendly environment
+          where every child can feel safe, comfortable, and included
+          while reading and learning peacefully.
+        </p>
+
+        <div class="service-details">
+
+          <div class="detail-box">
+            <h4>Calm Environment</h4>
+            <p>
+              Quiet areas, soft lighting, and calming decorations
+              help children relax and focus comfortably.
+            </p>
+          </div>
+
+          <div class="detail-box">
+            <h4>Inclusive Experience</h4>
+            <p>
+              Every child is welcomed into a supportive space
+              designed for different learning needs.
+            </p>
+          </div>
+
+        </div>
+
+        <div class="features">
+          <span>🌈 Inclusive Space</span>
+          <span>🧸 Comfortable Area</span>
+          <span>☁️ Calm Reading</span>
+          <span>💡 Safe Environment</span>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- 7 -->
+
+    <div class="service-card card7">
+
+      <div class="service-image">
+        <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?q=80&w=1200&auto=format&fit=crop">
+      </div>
+
+      <div class="service-content">
+
+        <div class="number">07</div>
+
+        <div class="mini-tag">Outdoor Literacy Adventure</div>
+
+        <h3>Story Adventure</h3>
+
+        <p class="main-desc">
+          Story Adventure brings literacy activities beyond the library walls
+          through exciting outdoor games, story walks,
+          educational challenges, and teamwork experiences.
+        </p>
+
+        <div class="service-details">
+
+          <div class="detail-box">
+            <h4>Outdoor Learning</h4>
+            <p>
+              Children combine movement, exploration,
+              and reading activities in a fun environment.
+            </p>
+          </div>
+
+          <div class="detail-box">
+            <h4>Adventure Challenges</h4>
+            <p>
+              Interactive games encourage teamwork,
+              confidence, creativity, and active participation.
+            </p>
+          </div>
+
+        </div>
+
+        <div class="features">
+          <span>🌳 Story Walk</span>
+          <span>🏕️ Outdoor Fun</span>
+          <span>🎯 Adventure Games</span>
+          <span>📚 Active Learning</span>
+        </div>
+		
+      </div>
+
+    </div>
+	
+	<a href="index.html" class="back-btn">
+		← Back to Home
+	</a>
+  </section>
+
+  <!-- FOOTER -->
+
+  <footer>
+    ✨ CeritaKu Library - Building Bright Little Minds ✨
+  </footer>
+
+</body>
+</html>

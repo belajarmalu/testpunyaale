@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CeritaKu Library</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Baloo+2:wght@700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;scroll-behavior:smooth;}
+body{background:#fffdf8;overflow-x:hidden;animation:fadeIn 1s ease;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+
+/* FLOATING BUBBLES */
+.bubble{position:fixed;bottom:-100px;background:rgba(255,255,255,0.3);border-radius:50%;z-index:-1;animation:floatUp 20s infinite;}
+.x1{width:80px;height:80px;left:10%;animation-duration:8s;}
+.x2{width:50px;height:50px;left:30%;animation-duration:12s;}
+.x3{width:100px;height:100px;left:60%;animation-duration:10s;}
+.x4{width:60px;height:60px;left:80%;animation-duration:14s;}
+@keyframes floatUp{0%{transform:translateY(0);opacity:0;}50%{opacity:1;}100%{transform:translateY(-100vh);opacity:0;}}
+
+/* ===== NAVBAR ===== */
+.navbar{display:flex;justify-content:space-between;align-items:center;padding:16px 50px;position:sticky;top:0;z-index:1000;background:rgba(255,255,255,0.92);backdrop-filter:blur(12px);box-shadow:0 3px 20px rgba(255,111,165,0.1);transition:0.3s;}
+.navbar.sticky{background:white;box-shadow:0 5px 20px rgba(0,0,0,0.08);}
+
+/* LOGO SVG inline */
+.logo-wrap{display:flex;align-items:center;gap:10px;text-decoration:none;}
+.logo-svg{width:44px;height:44px;}
+.logo-text{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:22px;background:linear-gradient(to right,#ff6fa5,#ffd86f);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+
+.nav-links{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;}
+.nav-links a{text-decoration:none;padding:8px 15px;border-radius:30px;color:#555;font-weight:500;transition:0.3s;font-size:14px;}
+.nav-links a:hover{background:#ff6fa5;color:white;}
+
+/* ===== HERO ===== */
+.hero{min-height:100vh;background:linear-gradient(-45deg,#ffe66d,#ffcad4,#7fd8ff,#95f2c3);background-size:400% 400%;animation:gradient 10s ease infinite;display:flex;justify-content:center;align-items:center;padding:80px;gap:60px;flex-wrap:wrap;}
+@keyframes gradient{0%{background-position:0% 50%;}50%{background-position:100% 50%;}100%{background-position:0% 50%;}}
+.hero-text{max-width:550px;}
+.hero-text h1{font-size:56px;color:#ff4f8b;margin-bottom:20px;line-height:1.2;}
+.hero-text p{font-size:20px;color:#555;line-height:1.8;}
+.hero-image{display:flex;align-items:center;justify-content:center;}
+.hero-logo-big{width:340px;animation:floatImg 3s ease-in-out infinite;filter:drop-shadow(0 20px 40px rgba(255,111,165,0.2));}
+@keyframes floatImg{0%{transform:translateY(0);}50%{transform:translateY(-15px);}100%{transform:translateY(0);}}
+.btn{display:inline-block;margin-top:30px;padding:15px 35px;background:#ff6fa5;color:white;text-decoration:none;border-radius:50px;font-size:17px;font-weight:600;transition:0.3s;box-shadow:0 8px 20px rgba(255,111,165,0.3);}
+.btn:hover{transform:translateY(-5px) scale(1.05);background:#ff4f8b;}
+
+/* ===== SECTIONS ===== */
+.section{padding:90px 80px;}
+.title{text-align:center;font-size:40px;margin-bottom:55px;color:#ff6fa5;font-weight:700;}
+.section-alt{background:linear-gradient(135deg,#fff8fc,#fffdf4);}
+
+/* ===== HOME INFO ===== */
+.home-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:28px;}
+.home-card{padding:35px;border-radius:28px;box-shadow:0 10px 25px rgba(0,0,0,0.07);transition:0.3s;}
+.home-card:hover{transform:translateY(-10px);}
+.home-card:nth-child(1){background:#ffe66d;}
+.home-card:nth-child(2){background:#ffcad4;}
+.home-card:nth-child(3){background:#7fd8ff;}
+.home-card h3{margin-bottom:14px;font-size:22px;color:#444;}
+.home-card p{line-height:1.8;color:#555;font-size:16px;}
+
+/* ===== ABOUT / PROFILE ===== */
+.about{display:flex;align-items:center;gap:50px;flex-wrap:wrap;}
+.about-img{width:420px;border-radius:28px;box-shadow:0 10px 30px rgba(0,0,0,0.1);object-fit:cover;height:340px;}
+.about-placeholder{width:420px;height:340px;border-radius:28px;background:linear-gradient(135deg,#ffcad4,#ffe66d);display:flex;align-items:center;justify-content:center;font-size:80px;box-shadow:0 10px 30px rgba(255,111,165,0.15);}
+.about-text{flex:1;min-width:280px;}
+.about-text p{font-size:18px;line-height:1.9;color:#555;margin-bottom:20px;}
+.vision-mission{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:25px;}
+.vm-card{padding:22px;border-radius:22px;background:#fff;box-shadow:0 8px 20px rgba(0,0,0,0.06);}
+.vm-card h3{margin-bottom:10px;color:#ff4f8b;font-size:17px;}
+.vm-card p{font-size:14px;line-height:1.7;color:#666;}
+
+/* ===== STRUCTURE (Profile sub-section) ===== */
+.struktur-wrap{background:rgba(255,255,255,0.7);border:3px dashed rgba(255,180,200,0.4);border-radius:32px;padding:40px;text-align:center;margin-top:55px;}
+.struktur-wrap p.desc{color:#8a707d;font-size:16px;line-height:2;max-width:650px;margin:0 auto 30px;}
+.struktur-img{width:100%;max-width:860px;border-radius:24px;box-shadow:0 10px 25px rgba(255,190,180,0.18);}
+.struktur-placeholder{width:100%;max-width:860px;margin:0 auto;height:420px;border-radius:24px;background:linear-gradient(135deg,#ffe6f0,#fff1c7);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:60px;color:#ccc;gap:15px;}
+.struktur-placeholder span{font-size:16px;color:#bbb;}
+
+/* ===== TEAM ===== */
+.team-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px;justify-items:center;}
+.team-card{width:220px;padding:28px 22px;border-radius:28px;text-align:center;box-shadow:0 10px 25px rgba(0,0,0,0.08);transition:0.3s;cursor:pointer;}
+.team-card:hover{transform:translateY(-10px) scale(1.03);}
+.team-card:nth-child(1){background:#ffe66d;}
+.team-card:nth-child(2){background:#ffcad4;}
+.team-card:nth-child(3){background:#7fd8ff;}
+.team-card:nth-child(4){background:#95f2c3;}
+.team-photo{width:130px;height:130px;object-fit:cover;border-radius:50%;margin-bottom:14px;border:4px solid rgba(255,255,255,0.7);box-shadow:0 6px 18px rgba(0,0,0,0.1);}
+.team-avatar{width:130px;height:130px;border-radius:50%;margin-bottom:14px;border:4px solid rgba(255,255,255,0.7);display:flex;align-items:center;justify-content:center;font-size:50px;background:rgba(255,255,255,0.5);}
+.team-card h3{font-size:17px;color:#444;margin-bottom:5px;font-weight:600;}
+.team-card p{color:#666;font-size:13px;line-height:1.5;}
+
+/* ===== OPAC ===== */
+.opac-wrapper{display:grid;grid-template-columns:1fr 1fr;gap:32px;}
+.opac-card{padding:40px;border-radius:30px;box-shadow:0 10px 25px rgba(0,0,0,0.08);}
+.catalog-card{background:#7fd8ff;}
+.member-card{background:#95f2c3;}
+.opac-card h3{font-size:26px;margin-bottom:16px;color:#444;}
+.opac-card p{line-height:1.8;margin-bottom:22px;color:#555;font-size:15px;}
+.search-box{display:flex;background:white;border-radius:50px;padding:6px;overflow:hidden;margin-bottom:18px;gap:6px;}
+.search-box select{border:none;outline:none;padding:10px 14px;font-size:14px;border-radius:40px;background:#f5f5f5;color:#555;font-family:'Poppins',sans-serif;}
+.search-box input{flex:1;border:none;outline:none;padding:12px 14px;font-size:15px;border-radius:40px;}
+.search-box button{border:none;padding:12px 22px;border-radius:40px;background:#ff6fa5;color:white;font-weight:600;cursor:pointer;font-family:'Poppins',sans-serif;transition:0.3s;}
+.search-box button:hover{background:#ff4f8b;}
+
+/* ===== SERVICES ===== */
+.services-row{display:flex;justify-content:center;gap:28px;margin-bottom:28px;flex-wrap:wrap;}
+.svc-card{padding:28px;border-radius:24px;text-align:center;transition:0.4s;box-shadow:0 10px 25px rgba(0,0,0,0.08);cursor:pointer;width:240px;min-height:260px;display:flex;flex-direction:column;justify-content:center;align-items:center;}
+.svc-card:hover{transform:translateY(-10px) scale(1.03);}
+.svc-card h3{margin-bottom:14px;font-size:20px;color:#444;line-height:1.4;}
+.svc-card p{color:#555;line-height:1.7;font-size:14px;}
+.top-row .svc-card:nth-child(1){background:#ffe66d;}
+.top-row .svc-card:nth-child(2){background:#ffcad4;}
+.top-row .svc-card:nth-child(3){background:#7fd8ff;}
+.bottom-row .svc-card:nth-child(1){background:#95f2c3;}
+.bottom-row .svc-card:nth-child(2){background:#e4cfff;}
+.bottom-row .svc-card:nth-child(3){background:#ffd4b0;}
+.bottom-row .svc-card:nth-child(4){background:#ffc8dc;}
+.view-all-wrap{text-align:center;margin-top:30px;}
+.btn-outline{display:inline-block;padding:14px 32px;border:2px solid #ff6fa5;color:#ff6fa5;border-radius:50px;font-size:16px;font-weight:600;text-decoration:none;transition:0.3s;}
+.btn-outline:hover{background:#ff6fa5;color:white;transform:translateY(-3px);}
+
+/* ===== FAQ ===== */
+.faq-container{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:28px;}
+.faq-card{position:relative;overflow:hidden;padding:32px;border-radius:28px;box-shadow:0 12px 28px rgba(0,0,0,0.08);transition:0.4s;}
+.faq-card:hover{transform:translateY(-10px) scale(1.02);}
+.faq-card:nth-child(1){background:#ffe66d;}
+.faq-card:nth-child(2){background:#ffcad4;}
+.faq-card:nth-child(3){background:#7fd8ff;}
+.faq-card::before{content:"";position:absolute;top:-40px;right:-40px;width:120px;height:120px;background:rgba(255,255,255,0.35);border-radius:50%;}
+.faq-icon{font-size:46px;margin-bottom:18px;}
+.faq-card h3{font-size:22px;margin-bottom:12px;color:#444;}
+.faq-card p{line-height:1.9;font-size:15px;color:#555;}
+
+/* ===== AGENDA ===== */
+.agenda-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px;}
+.agenda-card{padding:32px;border-radius:28px;box-shadow:0 10px 25px rgba(0,0,0,0.08);transition:0.3s;position:relative;overflow:hidden;}
+.agenda-card:hover{transform:translateY(-10px);}
+.agenda-card:nth-child(1){background:#ffe66d;}
+.agenda-card:nth-child(2){background:#ffcad4;}
+.agenda-card:nth-child(3){background:#95f2c3;}
+.agenda-card:nth-child(4){background:#7fd8ff;}
+.agenda-card:nth-child(5){background:#e4cfff;}
+.agenda-card:nth-child(6){background:#ffd4b0;}
+.agenda-date{display:inline-block;padding:6px 14px;border-radius:20px;background:rgba(255,255,255,0.55);font-size:12px;font-weight:600;color:#555;margin-bottom:12px;}
+.agenda-card h3{margin-bottom:10px;font-size:20px;color:#444;}
+.agenda-card p{line-height:1.8;color:#555;font-size:14px;}
+
+/* ===== NEWS ===== */
+.news-wrapper{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:32px;}
+.news-card{background:white;border-radius:28px;overflow:hidden;box-shadow:0 12px 28px rgba(0,0,0,0.08);transition:0.3s;}
+.news-card:hover{transform:translateY(-10px);}
+.news-image{height:200px;display:flex;align-items:center;justify-content:center;font-size:72px;}
+.news-img-real{width:100%;height:200px;object-fit:cover;}
+.ni-1{background:linear-gradient(135deg,#ffe66d,#ffd6a5);}
+.ni-2{background:linear-gradient(135deg,#ffcad4,#ffd6e0);}
+.ni-3{background:linear-gradient(135deg,#b8e7ff,#d6f0ff);}
+.ni-4{background:linear-gradient(135deg,#d7ffe5,#b8e7ff);}
+.ni-5{background:linear-gradient(135deg,#e4cfff,#ffc8dd);}
+.ni-6{background:linear-gradient(135deg,#ffd6a5,#ffe66d);}
+.news-content{padding:26px;}
+.news-content .badge{display:inline-block;margin-bottom:10px;padding:6px 14px;background:#ffecf3;color:#ff4f8b;border-radius:30px;font-size:12px;font-weight:600;}
+.news-content h3{margin-bottom:12px;font-size:20px;color:#444;line-height:1.4;}
+.news-content p{line-height:1.8;color:#555;font-size:14px;margin-bottom:14px;}
+.news-meta{font-size:12px;color:#999;}
+.news-cta{text-align:center;margin-top:40px;}
+
+/* ===== CONTACT ===== */
+.contact-wrapper{display:flex;gap:40px;flex-wrap:wrap;}
+.contact-info{flex:1;display:grid;grid-template-columns:repeat(2,1fr);gap:18px;}
+.contact-card{background:white;padding:24px;border-radius:20px;box-shadow:0 10px 20px rgba(0,0,0,0.05);transition:0.3s;}
+.contact-card:hover{transform:translateY(-8px);}
+.contact-card h3{color:#ff6fa5;margin-bottom:8px;font-size:16px;}
+.contact-card p{font-size:14px;color:#666;}
+.map-box{flex:1;min-height:320px;border-radius:20px;overflow:hidden;box-shadow:0 10px 20px rgba(0,0,0,0.08);}
+
+/* ===== COLLECTION PREVIEW ===== */
+.collection-preview{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:20px;}
+.col-card{background:white;border-radius:20px;overflow:hidden;box-shadow:0 8px 20px rgba(0,0,0,0.08);transition:0.3s;text-align:center;}
+.col-card:hover{transform:translateY(-8px) scale(1.02);}
+.col-thumb{height:160px;display:flex;align-items:center;justify-content:center;font-size:52px;}
+.col-thumb img{width:100%;height:160px;object-fit:cover;}
+.ct-1{background:linear-gradient(135deg,#ffe66d,#ffd6a5);}
+.ct-2{background:linear-gradient(135deg,#ffcad4,#ffd6e0);}
+.ct-3{background:linear-gradient(135deg,#b8e7ff,#d6f0ff);}
+.ct-4{background:linear-gradient(135deg,#d7ffe5,#b8e7ff);}
+.ct-5{background:linear-gradient(135deg,#e4cfff,#ffc8dd);}
+.ct-6{background:linear-gradient(135deg,#ffd6a5,#ffe66d);}
+.col-body{padding:14px;}
+.col-body h4{font-size:14px;color:#444;margin-bottom:6px;font-weight:600;line-height:1.4;}
+.col-status{font-size:11px;color:#137333;background:#d7ffe5;padding:4px 10px;border-radius:15px;display:inline-block;font-weight:600;}
+
+/* ===== REGISTER PREVIEW ===== */
+.register-box{background:linear-gradient(135deg,#ffcad4,#95f2c3);border-radius:32px;padding:50px;display:flex;align-items:center;gap:40px;flex-wrap:wrap;box-shadow:0 15px 35px rgba(255,111,165,0.15);}
+.register-info{flex:1;min-width:260px;}
+.register-info h3{font-size:30px;color:#ff4f8b;margin-bottom:16px;font-weight:700;}
+.register-info p{font-size:15px;line-height:1.9;color:#555;margin-bottom:24px;}
+.benefits-mini{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:24px;}
+.bm-card{background:rgba(255,255,255,0.65);border-radius:16px;padding:14px;text-align:center;font-size:13px;color:#444;font-weight:500;}
+.bm-icon{font-size:28px;margin-bottom:6px;}
+.register-form-preview{flex:1;min-width:280px;background:rgba(255,255,255,0.85);border-radius:24px;padding:30px;backdrop-filter:blur(8px);}
+.register-form-preview h4{font-size:18px;color:#ff4f8b;margin-bottom:20px;font-weight:600;}
+.mini-field{margin-bottom:14px;}
+.mini-field label{font-size:13px;font-weight:600;color:#666;display:block;margin-bottom:6px;}
+.mini-field input, .mini-field select{width:100%;padding:11px 14px;border:2px solid #f0f0f0;border-radius:12px;font-size:14px;font-family:'Poppins',sans-serif;outline:none;transition:0.3s;background:#fdfdfd;color:#444;}
+.mini-field input:focus, .mini-field select:focus{border-color:#ff9fc5;}
+
+/* ===== FOOTER ===== */
+.footer{background:linear-gradient(135deg,#ffb3c7,#ffd6a5,#ffe66d);padding:70px 80px 40px;margin-top:40px;}
+.footer-container{display:flex;justify-content:space-between;align-items:flex-start;gap:60px;flex-wrap:wrap;}
+.footer-left{max-width:420px;}
+.footer-logo{display:flex;align-items:center;gap:10px;margin-bottom:16px;}
+.footer-logo-svg{width:38px;height:38px;}
+.footer-logo-text{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:24px;color:#444;}
+.footer-left p{color:#555;line-height:1.9;font-size:16px;margin-bottom:22px;}
+.socials{display:flex;gap:12px;flex-wrap:wrap;}
+.socials a{background:white;padding:10px 18px;border-radius:30px;font-size:14px;font-weight:500;color:#555;box-shadow:0 5px 15px rgba(0,0,0,0.08);transition:0.3s;cursor:pointer;text-decoration:none;display:inline-block;}
+.socials a:hover{transform:translateY(-5px);background:#ff6fa5;color:white;}
+.footer-right{display:flex;gap:60px;margin-left:auto;}
+.footer-column h3{margin-bottom:18px;color:#ff4f8b;font-size:20px;}
+.footer-column a{display:block;text-decoration:none;margin-bottom:12px;color:#555;font-weight:500;transition:0.3s;}
+.footer-column a:hover{transform:translateX(5px);color:#ff4f8b;}
+.footer-bottom{margin-top:50px;padding-top:22px;border-top:2px dashed rgba(255,255,255,0.7);text-align:center;color:#555;font-size:14px;}
+
+/* ===== DIVIDER ===== */
+.divider{width:120px;height:5px;border-radius:10px;background:linear-gradient(to right,#ffc7de,#ffe39a);margin:0 auto 20px;}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:900px){
+  .navbar{padding:14px 20px;}
+  .hero{padding:50px 24px;gap:30px;}
+  .hero-text h1{font-size:38px;}
+  .hero-logo-big{width:220px;}
+  .section{padding:60px 24px;}
+  .title{font-size:30px;}
+  .opac-wrapper{grid-template-columns:1fr;}
+  .footer{padding:50px 24px 30px;}
+  .footer-right{gap:30px;margin-left:0;width:100%;justify-content:space-between;}
+  .vision-mission{grid-template-columns:1fr;}
+  .register-box{padding:30px;}
+  .contact-info{grid-template-columns:1fr;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- FLOATING BUBBLES -->
+<div class="bubble x1"></div>
+<div class="bubble x2"></div>
+<div class="bubble x3"></div>
+<div class="bubble x4"></div>
+
+<!-- ===== NAVBAR ===== -->
+<div class="navbar" id="mainNav">
+  <a href="#home" class="logo-wrap">
+    <!-- LOGO SVG Inline -->
+    <svg class="logo-svg" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+      <!-- Book open -->
+      <path d="M10 14 Q20 10 30 13 L30 46 Q20 43 10 46 Z" fill="#FFF8F0" stroke="#E8C88A" stroke-width="1.2"/>
+      <path d="M50 14 Q40 10 30 13 L30 46 Q40 43 50 46 Z" fill="#FFF8F0" stroke="#E8C88A" stroke-width="1.2"/>
+      <path d="M10 14 Q20 10 30 13 Q40 10 50 14 L50 46 Q40 43 30 46 Q20 43 10 46 Z" fill="none" stroke="#E8C88A" stroke-width="0.6"/>
+      <path d="M10 46 Q30 50 50 46 L50 50 Q30 54 10 50 Z" fill="#F4A261"/>
+      <!-- Star left -->
+      <polygon points="20,18 21,15 22,18 25,18 23,20 24,23 21,21 18,23 19,20 17,18" fill="#FFD97D" opacity="0.9"/>
+      <!-- Heart right -->
+      <path d="M37,17 Q38.5,15 40,17 Q41.5,15 43,17 Q44,19.5 40,22 Q36,19.5 37,17Z" fill="#E76F8A" opacity="0.9"/>
+      <!-- Lines left page -->
+      <line x1="13" y1="26" x2="27" y2="25" stroke="#D4B896" stroke-width="0.8" stroke-linecap="round"/>
+      <line x1="13" y1="31" x2="27" y2="30" stroke="#D4B896" stroke-width="0.8" stroke-linecap="round"/>
+      <line x1="13" y1="36" x2="27" y2="35" stroke="#D4B896" stroke-width="0.8" stroke-linecap="round"/>
+      <!-- Lines right page -->
+      <line x1="33" y1="26" x2="47" y2="25" stroke="#D4B896" stroke-width="0.8" stroke-linecap="round"/>
+      <line x1="33" y1="31" x2="47" y2="30" stroke="#D4B896" stroke-width="0.8" stroke-linecap="round"/>
+      <line x1="33" y1="36" x2="47" y2="35" stroke="#D4B896" stroke-width="0.8" stroke-linecap="round"/>
+    </svg>
+    <span class="logo-text">CeritaKu</span>
+  </a>
+
+  <div class="nav-links">
+    <a href="#home">🏠 Home</a>
+    <a href="#profile">🌈 Profile</a>
+    <a href="#collection">📚 Collection</a>
+    <a href="#services">🧸 Services</a>
+    <a href="#faq">❓ FAQ</a>
+    <a href="#feedback">💌 Feedback</a>
+    <a href="#agenda">🗓 Agenda</a>
+    <a href="#news">📰 News</a>
+  </div>
+</div>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="home">
+  <div class="hero-text">
+    <h1>Where Stories Come To Life ✨</h1>
+    <p>Fun reading adventures for curious little minds. A magical place for children to learn, play, and explore stories.</p>
+    <a href="#opac" class="btn">Explore Library</a>
+  </div>
+  <div class="hero-image">
+    <!-- LARGE LOGO for hero -->
+    <svg class="hero-logo-big" viewBox="0 0 340 280" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <filter id="shadow"><feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="rgba(255,111,165,0.2)"/></filter>
+      </defs>
+      <!-- Card bg -->
+      <rect x="10" y="10" width="320" height="260" rx="30" fill="#FFF8F0" stroke="#FFD97D" stroke-width="2" filter="url(#shadow)"/>
+      <!-- Book base -->
+      <ellipse cx="170" cy="218" rx="80" ry="8" fill="#F4A261" opacity="0.2"/>
+      <!-- Left page -->
+      <path d="M90 65 Q110 58 128 63 L128 195 Q110 191 90 196 Z" fill="#FFFCF5" stroke="#E8C88A" stroke-width="1.2"/>
+      <!-- Right page -->
+      <path d="M250 65 Q230 58 212 63 L212 195 Q230 191 250 196 Z" fill="#FFFCF5" stroke="#E8C88A" stroke-width="1.2"/>
+      <!-- Spine -->
+      <path d="M128 63 Q170 55 212 63 L212 195 Q170 189 128 195 Z" fill="#FFE8C0" stroke="#E8C88A" stroke-width="0.8"/>
+      <line x1="170" y1="56" x2="170" y2="190" stroke="#E8C88A" stroke-width="1" stroke-dasharray="3 3" opacity="0.6"/>
+      <!-- Book cover -->
+      <path d="M87 194 Q128 202 170 199 Q212 202 253 194 L253 208 Q212 215 170 212 Q128 215 87 208 Z" fill="#F4A261" stroke="#D4804A" stroke-width="0.8"/>
+      <!-- Star top left decoration -->
+      <g transform="translate(55,72) rotate(-12)">
+        <polygon points="0,-12 3,-4.5 10,-4.5 4.5,1.5 6,9 0,5.5 -6,9 -4.5,1.5 -10,-4.5 -3,-4.5" fill="#FFD97D" stroke="#F4A261" stroke-width="0.7"/>
+      </g>
+      <!-- Star top right -->
+      <g transform="translate(288,78) rotate(8)">
+        <polygon points="0,-9 2,-3.5 8,-3.5 3.5,1.5 5,7 0,4 -5,7 -3.5,1.5 -8,-3.5 -2,-3.5" fill="#7EC8A8" stroke="#4DAA82" stroke-width="0.7"/>
+      </g>
+      <!-- Heart right page -->
+      <path d="M226,76 Q228,72 231,76 Q234,72 237,76 Q238,80 231,84 Q224,80 226,76Z" fill="#E76F8A" opacity="0.9"/>
+      <!-- Star left page -->
+      <polygon points="108,72 110,67 112,72 117,72 113,75 115,80 110,77 105,80 107,75 103,72" fill="#F4A261" opacity="0.85"/>
+      <!-- Lines left -->
+      <line x1="101" y1="100" x2="124" y2="98" stroke="#D4B896" stroke-width="1.2" stroke-linecap="round"/>
+      <line x1="101" y1="116" x2="124" y2="114" stroke="#D4B896" stroke-width="1.2" stroke-linecap="round"/>
+      <line x1="101" y1="132" x2="124" y2="130" stroke="#D4B896" stroke-width="1.2" stroke-linecap="round"/>
+      <line x1="101" y1="148" x2="124" y2="146" stroke="#D4B896" stroke-width="1.2" stroke-linecap="round"/>
+      <line x1="101" y1="164" x2="124" y2="162" stroke="#D4B896" stroke-width="1.2" stroke-linecap="round"/>
+      <!-- Lines right -->
+      <line x1="216" y1="100" x2="240" y2="98" stroke="#D4B896" stroke-width="1.2" stroke-linecap="round"/>
+      <line x1="216" y1="116" x2="240" y2="114" stroke="#D4B896" stroke-width="1.2" stroke-linecap="round"/>
+      <line x1="216" y1="132" x2="240" y2="130" stroke="#D4B896" stroke-width="1.2" stroke-linecap="round"/>
+      <line x1="216" y1="148" x2="240" y2="146" stroke="#D4B896" stroke-width="1.2" stroke-linecap="round"/>
+      <line x1="216" y1="164" x2="240" y2="162" stroke="#D4B896" stroke-width="1.2" stroke-linecap="round"/>
+      <!-- Title text -->
+      <text font-family="'Baloo 2', 'Trebuchet MS', sans-serif" font-weight="800" font-size="38" fill="#2C3E6B" text-anchor="middle" x="170" y="155">CeritaKu</text>
+      <text font-family="'Poppins', sans-serif" font-weight="700" font-size="11" fill="#E76F8A" text-anchor="middle" x="170" y="172" letter-spacing="4">LIBRARY</text>
+      <rect x="110" y="177" width="120" height="2" rx="1" fill="#FFD97D"/>
+      <!-- Dots -->
+      <circle cx="92" cy="228" r="4" fill="#FFD97D" opacity="0.7"/>
+      <circle cx="248" cy="228" r="4" fill="#FFD97D" opacity="0.7"/>
+      <!-- Tagline -->
+      <text font-family="'Poppins', sans-serif" font-size="10" fill="#7E8BA8" text-anchor="middle" x="170" y="244">Imajinasi Tanpa Batas ✨</text>
+    </svg>
+  </div>
+</section>
+
+<!-- ===== HOME INFO / HIGHLIGHTS ===== -->
+<section class="section">
+  <h2 class="title">Library Highlights</h2>
+  <div class="divider"></div>
+  <div class="home-grid">
+    <div class="home-card">
+      <h3>📢 Latest Announcement</h3>
+      <p>CeritaKu Library will hold a "Weekend Storytelling Festival" featuring interactive reading sessions, literacy games, and creative workshops for children.</p>
+    </div>
+    <div class="home-card">
+      <h3>🎉 Upcoming Activity</h3>
+      <p>Join our "Creative Reading Camp" next Saturday with fun storytelling adventures, coloring activities, and collaborative learning experiences.</p>
+    </div>
+    <div class="home-card">
+      <h3>📚 Featured Collection</h3>
+      <p>Explore newly added illustrated storybooks, educational comics, fairy tales, and digital reading collections specially curated for children.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PROFILE / ABOUT ===== -->
+<section class="section section-alt" id="profile">
+  <h2 class="title">About CeritaKu</h2>
+  <div class="divider"></div>
+
+  <div class="about">
+    <div class="about-placeholder">📖</div>
+    <div class="about-text">
+      <p>CeritaKu Library is a colorful and interactive children's library designed to inspire creativity and imagination through books, storytelling, and fun literacy activities. Our cozy environment encourages children to enjoy reading while exploring exciting adventures through stories.</p>
+      <div class="vision-mission">
+        <div class="vm-card">
+          <h3>🌟 Vision</h3>
+          <p>To become a leading children's literacy space that nurtures a love of reading, creativity, and imagination for every child.</p>
+        </div>
+        <div class="vm-card">
+          <h3>🎯 Mission</h3>
+          <p>Providing engaging, inclusive, and fun reading experiences through curated collections, interactive programs, and a welcoming library environment.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ORGANIZATIONAL STRUCTURE -->
+  <div class="struktur-wrap" style="margin-top:60px;">
+    <h3 style="font-size:26px;color:#ff4f8b;margin-bottom:10px;">🏛️ Our Structure</h3>
+    <p class="desc">This organizational structure has been carefully designed based on the strengths and capabilities of our human resources while remaining aligned with the vision and mission of CeritaKu Library.</p>
+    <!-- Struktur tim image -->
+    <img src="struktur_tim.png" class="struktur-img">
+    <div class="struktur-placeholder" style="display:none;">
+    </div>
+  </div>
+</section>
+
+<!-- ===== MEET OUR TEAM ===== -->
+<section class="section" id="team">
+  <h2 class="title">Meet Our Teammates</h2>
+  <div class="divider"></div>
+  <div class="team-grid">
+
+    <div class="team-card">
+      <img src="foto_fatikhah.jpeg" alt="Fatikhah Azzahra Fauziah" class="team-photo"
+        onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+      <div class="team-avatar" style="display:none;"></div>
+      <h3>Fatikhah Azzahra Fauziah</h3>
+      <p>Digital Story Specialist</p>
+    </div>
+
+    <div class="team-card">
+      <img src="foto_irene.jpeg" alt="Irene Astwin Dyah Larasati" class="team-photo"
+        onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+      <div class="team-avatar" style="display:none;">👩</div>
+      <h3>Irene Astwin Dyah Larasati</h3>
+      <p>Creative Activity Mentor</p>
+    </div>
+
+    <div class="team-card">
+      <img src="foto_alea.jpeg" alt="Alea Fasva Renda" class="team-photo"
+        onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+      <div class="team-avatar" style="display:none;"></div>
+      <h3>Alea Fasva Renda</h3>
+      <p>Storytelling Expert</p>
+    </div>
+
+    <div class="team-card">
+      <img src="foto_yoan.jpeg" alt="Yoanne Rizky Luthfia Sani" class="team-photo"
+        onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+      <div class="team-avatar" style="display:none;">⭐</div>
+      <h3>Yoanne Rizky Luthfia Sani</h3>
+      <p>Children Reading Guide</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== COLLECTION PREVIEW ===== -->
+<section class="section section-alt" id="collection">
+  <h2 class="title">Our Collection</h2>
+  <div class="divider"></div>
+  <div style="text-align:center;margin-bottom:40px;">
+    <p style="font-size:16px;color:#666;max-width:600px;margin:auto;line-height:1.9;">Explore our magical world of books, videos, fun songs, and e-books — all specially curated for little readers! 📚</p>
+  </div>
+
+  <!-- Books Preview -->
+  <h3 style="font-size:22px;color:#ff6fa5;margin-bottom:20px;">📚 Koleksi Buku Fisik</h3>
+  <div class="collection-preview" style="margin-bottom:40px;">
+    <div class="col-card">
+      <div class="col-thumb ct-1"><img src="buku1.jpg" onerror="this.style.display='none';this.parentElement.innerHTML='📗';"></div>
+      <div class="col-body"><h4>Kancil Yang Cerdik</h4><span class="col-status">Tersedia</span></div>
+    </div>
+    <div class="col-card">
+      <div class="col-thumb ct-2"><img src="buku2.jpg" onerror="this.style.display='none';this.parentElement.innerHTML='📘';"></div>
+      <div class="col-body"><h4>Dongeng Nusantara</h4><span class="col-status">Tersedia</span></div>
+    </div>
+    <div class="col-card">
+      <div class="col-thumb ct-3"><img src="buku3.jpg" onerror="this.style.display='none';this.parentElement.innerHTML='📙';"></div>
+      <div class="col-body"><h4>Kelinci Gemar Menabung</h4><span class="col-status">Tersedia</span></div>
+    </div>
+    <div class="col-card">
+      <div class="col-thumb ct-4"><img src="buku4.jpg" onerror="this.style.display='none';this.parentElement.innerHTML='📕';"></div>
+      <div class="col-body"><h4>Baba Jago Bermusik</h4><span class="col-status">Tersedia</span></div>
+    </div>
+    <div class="col-card">
+      <div class="col-thumb ct-5"><img src="buku5.jpg" onerror="this.style.display='none';this.parentElement.innerHTML='📗';"></div>
+      <div class="col-body"><h4>Pohon Harapan</h4><span class="col-status">Tersedia</span></div>
+    </div>
+  </div>
+
+  <div class="view-all-wrap">
+    <a href="Koleksi.html" class="btn">Lihat Semua Koleksi →</a>
+  </div>
+</section>
+
+<!-- ===== OPAC & MEMBER ===== -->
+<section class="section" id="opac">
+  <h2 class="title">Online Catalog & Member Access</h2>
+  <div class="divider"></div>
+  <div class="opac-wrapper">
+    <div class="opac-card catalog-card">
+      <h3>📚 Online Catalog (OPAC)</h3>
+      <p>Search your favorite books, discover new collections, and access the digital library catalog through our integrated OPAC system.</p>
+      <div class="search-box">
+        <select id="typeFilter">
+          <option value="all">All</option>
+          <option value="book">Books</option>
+          <option value="video">Videos</option>
+          <option value="audio">Songs</option>
+          <option value="ebook">E-Books</option>
+        </select>
+        <input id="opacSearch" type="text" placeholder="Search collections...">
+        <button id="searchBtn">Search</button>
+      </div>
+      <a href="Koleksi.html" class="btn">Open Full Catalog</a>
+    </div>
+
+    <div class="opac-card member-card">
+      <h3>🪪 Member Registration</h3>
+      <p>Register as a CeritaKu Library member to borrow books, access digital collections, join literacy programs, and participate in library activities.</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px;">
+        <div style="background:rgba(255,255,255,0.6);border-radius:14px;padding:12px;text-align:center;font-size:13px;color:#444;">
+          <div style="font-size:26px;margin-bottom:5px;">📚</div>Borrow Books
+        </div>
+        <div style="background:rgba(255,255,255,0.6);border-radius:14px;padding:12px;text-align:center;font-size:13px;color:#444;">
+          <div style="font-size:26px;margin-bottom:5px;">🎨</div>Join Programs
+        </div>
+        <div style="background:rgba(255,255,255,0.6);border-radius:14px;padding:12px;text-align:center;font-size:13px;color:#444;">
+          <div style="font-size:26px;margin-bottom:5px;">💻</div>Digital Access
+        </div>
+        <div style="background:rgba(255,255,255,0.6);border-radius:14px;padding:12px;text-align:center;font-size:13px;color:#444;">
+          <div style="font-size:26px;margin-bottom:5px;">🎉</div>Member Perks
+        </div>
+      </div>
+      <a href="register_member.html" class="btn">Register Member</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SERVICES ===== -->
+<section class="section section-alt" id="services">
+  <h2 class="title">Our Magical Services</h2>
+  <div class="divider"></div>
+
+  <div class="services-row top-row">
+    <div class="svc-card">
+      <h3>📖 Story Hour</h3>
+      <p>Fun storytelling sessions with exciting adventures and magical tales that spark imagination and build confidence.</p>
+    </div>
+    <div class="svc-card">
+      <h3>🧸 Reading Nest</h3>
+      <p>Comfortable reading spaces for little explorers to enjoy books peacefully in a cozy environment.</p>
+    </div>
+    <div class="svc-card">
+      <h3>🎨 Creative Studio</h3>
+      <p>Arts, crafts, coloring, and imaginative literacy activities for children to express their creativity.</p>
+    </div>
+  </div>
+  <div class="services-row bottom-row">
+    <div class="svc-card">
+      <h3>💻 Digital Tales</h3>
+      <p>Interactive digital stories and online reading experiences for modern readers.</p>
+    </div>
+    <div class="svc-card">
+      <h3>📚 Circulation Service</h3>
+      <p>Easy borrowing and returning services to help children explore more books.</p>
+    </div>
+    <div class="svc-card">
+      <h3>🌈 Sensory Support</h3>
+      <p>A calm and sensory-friendly reading environment designed for every child.</p>
+    </div>
+    <div class="svc-card">
+      <h3>🚌 Story Adventure</h3>
+      <p>Outdoor literacy adventures and interactive programs beyond the library walls.</p>
+    </div>
+  </div>
+  <div class="view-all-wrap">
+    <a href="services.html" class="btn-outline">Explore All Services →</a>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section class="section" id="faq">
+  <h2 class="title">Library Guide & FAQ</h2>
+  <div class="divider"></div>
+
+  <div class="faq-container">
+    <div class="faq-card">
+      <div class="faq-icon">📖</div>
+      <h3>How to Use OPAC?</h3>
+      <p>Type book titles, authors, or keywords into the search bar to discover available collections, digital resources, and reading materials inside the library catalog system.</p>
+    </div>
+
+    <div class="faq-card">
+      <div class="faq-icon">📚</div>
+      <h3>Borrowing Rules</h3>
+      <p>Members can borrow books for 7–14 days depending on the collection type. Please return books on time to help other children enjoy the same stories.</p>
+    </div>
+
+    <div class="faq-card">
+      <div class="faq-icon">🧸</div>
+      <h3>Library Services</h3>
+      <p>CeritaKu Library provides storytelling sessions, reading corners, digital collections, literacy programs, and creative learning experiences for children.</p>
+    </div>
+  </div>
+
+  <!-- BUTTON FAQ -->
+  <div class="view-all-wrap">
+    <a href="FAQ.html" class="btn-outline">
+      Lihat FAQ Selengkapnya →
+    </a>
+  </div>
+
+</section>
+
+<!-- ===== AGENDA ===== -->
+<section class="section section-alt" id="agenda">
+  <h2 class="title">Upcoming Agenda</h2>
+  <div class="divider"></div>
+  <div class="agenda-grid">
+
+    <div class="agenda-card">
+      <span class="agenda-date">📅 7 Juni 2026</span>
+      <h3>🎨 Art & Reading Day</h3>
+      <p>Creative literacy activities combined with storytelling and coloring sessions for children aged 4–10 years. Free registration for members!</p>
+    </div>
+
+    <div class="agenda-card">
+      <span class="agenda-date">📅 14 Juni 2026</span>
+      <h3>📚 Weekend Story Camp</h3>
+      <p>Interactive reading adventures and educational games designed for young readers. Bring your favorite book and join the fun!</p>
+    </div>
+
+    <div class="agenda-card">
+      <span class="agenda-date">📅 21 Juni 2026</span>
+      <h3>🎤 Guest Storyteller Session</h3>
+      <p>Special storytelling performances from invited literacy communities and educators. Open for all children and families.</p>
+    </div>
+
+    <div class="agenda-card">
+      <span class="agenda-date">📅 28 Juni 2026</span>
+      <h3>🌟 Storytelling Festival</h3>
+      <p>Grand month-end event featuring puppet shows, literacy games, book giveaways, and collaborative reading challenges for everyone.</p>
+    </div>
+
+    <div class="agenda-card">
+      <span class="agenda-date">📅 5 Juli 2026</span>
+      <h3>🔬 Science Storytime</h3>
+      <p>Fun science-themed reading session combining educational stories with simple experiments for curious little minds.</p>
+    </div>
+
+    <div class="agenda-card">
+      <span class="agenda-date">📅 12 Juli 2026</span>
+      <h3>🎭 Drama & Reading Day</h3>
+      <p>Children perform mini-drama inspired by their favorite storybooks, boosting confidence, creativity, and public speaking skills.</p>
+    </div>
+<div class="agenda-grid">
+
+  <!-- semua agenda card -->
+
+</div>
+
+<div class="view-all-wrap">
+  <a href="agenda4.html" class="btn-outline">
+    Lihat Agenda Selengkapnya →
+  </a>
+</div>
+
+</section>
+  </div>
+</section>
+
+<!-- ===== NEWS ===== -->
+<section class="section" id="news">
+  <h2 class="title">News & Announcements</h2>
+  <div class="divider"></div>
+
+  <!-- Announcement Strip -->
+  <div style="background:linear-gradient(135deg,#ffe66d,#ffd6a5);border-radius:22px;padding:26px 32px;margin-bottom:38px;display:flex;align-items:center;gap:18px;box-shadow:0 6px 16px rgba(0,0,0,0.06);">
+    <span style="font-size:36px;">📢</span>
+    <div>
+      <h3 style="font-size:18px;color:#9b7300;margin-bottom:6px;">Weekend Storytelling Festival — Coming Soon!</h3>
+      <p style="font-size:14px;color:#7a6000;line-height:1.7;">Join us this Saturday for a magical day of stories, games, and creative activities. Open for all children and families. Free entry!</p>
+    </div>
+  </div>
+
+  <div class="news-wrapper">
+
+    <div class="news-card">
+      <div class="news-image ni-1">
+        <img src="news1.jpeg" alt="Storytelling Festival" class="news-img-real" onerror="this.style.display='none';this.parentElement.innerHTML='🎪';">
+      </div>
+      <div class="news-content">
+        <span class="badge">⭐ Featured Event</span>
+        <h3>Storytelling Festival Successfully Held!</h3>
+        <p>Hundreds of children joined our grand storytelling festival filled with interactive games, reading challenges, puppet shows, and exciting literacy activities.</p>
+        <div class="news-meta">📅 10 Mei 2026 &nbsp;•&nbsp; 👧 500+ Peserta</div>
+      </div>
+    </div>
+
+    <div class="news-card">
+      <div class="news-image ni-2">
+        <img src="news2.jpeg" alt="New Books" class="news-img-real" onerror="this.style.display='none';this.parentElement.innerHTML='📦';">
+      </div>
+      <div class="news-content">
+        <span class="badge" style="background:#b8e7ff;color:#227ca8;">Library Update</span>
+        <h3>New Illustrated Books Have Arrived!</h3>
+        <p>CeritaKu Library has added a fresh batch of fairy tales, educational comics, and colorful picture books for young readers to enjoy.</p>
+        <div class="news-meta">📅 8 Mei 2026</div>
+      </div>
+    </div>
+
+    <div class="news-card">
+      <div class="news-image ni-3">
+        <img src="news3.jpeg" alt="Digital Reading" class="news-img-real" onerror="this.style.display='none';this.parentElement.innerHTML='💻';">
+      </div>
+      <div class="news-content">
+        <span class="badge" style="background:#d7ffe5;color:#239062;">Announcement</span>
+        <h3>Digital Reading Service Now Expanded</h3>
+        <p>Children can now access more e-books, audio stories, and interactive digital content through our updated library system.</p>
+        <div class="news-meta">📅 3 Mei 2026</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="news-cta">
+    <a href="news.html" class="btn-outline">Lihat Semua Berita →</a>
+  </div>
+</section>
+
+<!-- ===== MEMBER REGISTRATION ===== -->
+<section class="section section-alt" id="register">
+  <h2 class="title">Join CeritaKu Library</h2>
+  <div class="divider"></div>
+  <div class="register-box">
+    <div class="register-info">
+      <h3>🪪 Register as Member</h3>
+      <p>Join CeritaKu Library and unlock a magical world of stories, borrowing services, exclusive programs, and fun literacy adventures for your little one!</p>
+      <div class="benefits-mini">
+        <div class="bm-card"><div class="bm-icon">📚</div>Borrow Books Anytime</div>
+        <div class="bm-card"><div class="bm-icon">🎨</div>Join Exclusive Programs</div>
+        <div class="bm-card"><div class="bm-icon">💻</div>Digital Collections</div>
+        <div class="bm-card"><div class="bm-icon">🎉</div>Special Member Perks</div>
+      </div>
+      <a href="register_member.html" class="btn">Daftar Sekarang →</a>
+    </div>
+    <div class="register-form-preview">
+      <h4>✨ Quick Preview Form</h4>
+      <div class="mini-field">
+        <label>Nama Anak</label>
+        <input type="text" placeholder="Nama lengkap anak" disabled>
+      </div>
+      <div class="mini-field">
+        <label>Tanggal Lahir</label>
+        <input type="date" disabled>
+      </div>
+      <div class="mini-field">
+        <label>Kelas / Usia</label>
+        <select disabled>
+          <option>Pilih kelas...</option>
+          <option>TK / PAUD</option>
+          <option>Kelas 1 SD</option>
+        </select>
+      </div>
+      <p style="font-size:12px;color:#aaa;margin-top:10px;">Klik tombol di sebelah kiri untuk mengisi form lengkap 👈</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section class="section" id="contact">
+  <h2 class="title">Contact CeritaKu</h2>
+  <div class="divider"></div>
+  <div class="contact-wrapper">
+    <div class="contact-info">
+      <div class="contact-card">
+        <h3>📍 Address</h3>
+        <p>Jl. Cerita Anak No. 10, Semarang</p>
+      </div>
+      <div class="contact-card">
+        <h3>📞 Phone</h3>
+        <p>0812-3456-7890</p>
+      </div>
+      <div class="contact-card">
+        <h3>✉️ Email</h3>
+        <p>ceritakulibrary@gmail.com</p>
+      </div>
+      <div class="contact-card">
+        <h3>📸 Instagram</h3>
+        <p>@ceritaku.library</p>
+      </div>
+    </div>
+    <div class="map-box">
+      <iframe src="https://www.google.com/maps?q=LawangSewuSemarang&output=embed" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FEEDBACK ===== -->
+<section class="section" id="feedback">
+  <h2 class="title">💌 Feedback & Suggestions</h2>
+  <div class="divider"></div>
+  <div style="max-width:680px;margin:0 auto;">
+    <p style="text-align:center;color:#666;font-size:16px;line-height:1.9;margin-bottom:36px;">Share your magical ideas, suggestions, and feedback for CeritaKu Library. Every little story helps us grow better.</p>
+
+    <div id="feedbackSuccess" style="display:none;background:#d7ffe5;border-radius:20px;padding:24px;text-align:center;margin-bottom:24px;">
+      <div style="font-size:48px;margin-bottom:10px;">🎉</div>
+      <h3 style="color:#239062;margin-bottom:8px;">Terima kasih!</h3>
+      <p style="color:#555;">Feedback kamu sudah kami terima. Kami akan terus berkembang untuk kalian! ✨</p>
+    </div>
+
+    <div id="feedbackForm" style="background:white;border-radius:30px;padding:44px;box-shadow:0 10px 30px rgba(0,0,0,0.08);">
+      <div style="display:flex;flex-direction:column;gap:18px;">
+        <input id="fbName" type="text" placeholder="✏️ Your Name" style="padding:16px 20px;border:2px solid #f0f0f0;border-radius:16px;font-size:15px;font-family:'Poppins',sans-serif;outline:none;transition:0.3s;" onfocus="this.style.borderColor='#ff9fc5'" onblur="this.style.borderColor='#f0f0f0'">
+        <input id="fbEmail" type="email" placeholder="📧 Your Email" style="padding:16px 20px;border:2px solid #f0f0f0;border-radius:16px;font-size:15px;font-family:'Poppins',sans-serif;outline:none;transition:0.3s;" onfocus="this.style.borderColor='#ff9fc5'" onblur="this.style.borderColor='#f0f0f0'">
+        <textarea id="fbMessage" placeholder="💬 Write your feedback here..." rows="5" style="padding:16px 20px;border:2px solid #f0f0f0;border-radius:16px;font-size:15px;font-family:'Poppins',sans-serif;outline:none;resize:none;transition:0.3s;" onfocus="this.style.borderColor='#ff9fc5'" onblur="this.style.borderColor='#f0f0f0'"></textarea>
+        <button onclick="submitFeedback()" style="padding:16px;border:none;border-radius:50px;background:#ff6fa5;color:white;font-size:17px;font-weight:600;cursor:pointer;font-family:'Poppins',sans-serif;transition:0.3s;" onmouseover="this.style.background='#ff4f8b'" onmouseout="this.style.background='#ff6fa5'">
+          Send Feedback ✨
+        </button>
+      </div>
+    </div>
+
+    <div style="text-align:center;margin-top:20px;">
+      <a href="feedback_admin.html" style="font-size:13px;color:#bbb;text-decoration:none;">🔒 Admin Panel</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="footer-container">
+    <div class="footer-left">
+      <div class="footer-logo">
+        <svg class="footer-logo-svg" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+          <path d="M10 14 Q20 10 30 13 L30 46 Q20 43 10 46 Z" fill="#FFF8F0" stroke="#E8C88A" stroke-width="1.2"/>
+          <path d="M50 14 Q40 10 30 13 L30 46 Q40 43 50 46 Z" fill="#FFF8F0" stroke="#E8C88A" stroke-width="1.2"/>
+          <path d="M10 46 Q30 50 50 46 L50 50 Q30 54 10 50 Z" fill="#F4A261"/>
+          <polygon points="20,18 21,15 22,18 25,18 23,20 24,23 21,21 18,23 19,20 17,18" fill="#FFD97D"/>
+          <path d="M37,17 Q38.5,15 40,17 Q41.5,15 43,17 Q44,19.5 40,22 Q36,19.5 37,17Z" fill="#E76F8A"/>
+        </svg>
+        <span class="footer-logo-text">CeritaKu Library</span>
+      </div>
+      <p>A joyful and colorful literacy space where children can learn, imagine, explore stories, and grow through meaningful reading adventures every day.</p>
+      <div class="socials">
+        <a href="https://instagram.com/perpusnas.go.id" target="_blank" rel="noopener noreferrer">📸 Instagram</a>
+        <a href="https://tiktok.com/@perpusnas_ri" target="_blank" rel="noopener noreferrer">🎵 TikTok</a>
+        <a href="https://facebook.com/ayokeperpusnas" target="_blank" rel="noopener noreferrer">📘 Facebook</a>
+      </div>
+    </div>
+    <div class="footer-right">
+      <div class="footer-column">
+        <h3>Explore</h3>
+        <a href="#home">Home</a>
+        <a href="#profile">Profile</a>
+        <a href="#collection">Collection</a>
+        <a href="#opac">OPAC</a>
+      </div>
+      <div class="footer-column">
+        <h3>Info</h3>
+        <a href="#services">Services</a>
+        <a href="#agenda">Agenda</a>
+        <a href="#news">News</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © 2026 CeritaKu Library • Making Reading Magical For Every Child ✨
+  </div>
+</footer>
+
+<script>
+// Sticky navbar
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('mainNav');
+  nav.classList.toggle('sticky', window.scrollY > 50);
+});
+
+// OPAC Search — redirect ke Koleksi.html dengan query
+function doSearch() {
+  const query = document.getElementById('opacSearch').value.trim();
+  const type = document.getElementById('typeFilter').value;
+  if (!query) { document.getElementById('opacSearch').focus(); return; }
+  window.location.href = 'Koleksi.html?q=' + encodeURIComponent(query) + '&type=' + encodeURIComponent(type);
+}
+document.getElementById('searchBtn').addEventListener('click', doSearch);
+document.getElementById('opacSearch').addEventListener('keypress', (e) => {
+  if (e.key === 'Enter') doSearch();
+});
+
+// FEEDBACK — simpan ke localStorage sebagai database sederhana
+function submitFeedback() {
+  const name    = document.getElementById('fbName').value.trim();
+  const email   = document.getElementById('fbEmail').value.trim();
+  const message = document.getElementById('fbMessage').value.trim();
+
+  if (!name || !message) {
+    alert('Mohon isi nama dan pesan feedback ya! 🌸');
+    return;
+  }
+
+  const feedback = {
+    id: Date.now(),
+    name, email, message,
+    date: new Date().toLocaleString('id-ID', { dateStyle:'long', timeStyle:'short' })
+  };
+
+  // Ambil data lama
+  const existing = JSON.parse(localStorage.getItem('ceritaku_feedbacks') || '[]');
+  existing.unshift(feedback); // terbaru di atas
+  localStorage.setItem('ceritaku_feedbacks', JSON.stringify(existing));
+
+  // Tampilkan sukses
+  document.getElementById('feedbackForm').style.display = 'none';
+  document.getElementById('feedbackSuccess').style.display = 'block';
+}
+</script>
+</body>
+</html>

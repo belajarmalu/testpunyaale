@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact | CeritaKu Library</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins', sans-serif;
+}
+
+body{
+    background: linear-gradient(135deg, #ffd6e0, #d6f0ff);
+    min-height:100vh;
+    overflow-x:hidden;
+}
+
+/* dekorasi */
+
+.cloud{
+    position:absolute;
+    font-size:55px;
+    opacity:0.6;
+    animation: float 8s infinite ease-in-out;
+}
+
+.c1{
+    top:10%;
+    left:5%;
+}
+
+.c2{
+    top:70%;
+    left:80%;
+}
+
+.c3{
+    top:40%;
+    left:85%;
+}
+
+@keyframes float{
+    0%,100%{
+        transform:translateY(0);
+    }
+
+    50%{
+        transform:translateY(-15px);
+    }
+}
+
+/* container */
+
+.container{
+    width:90%;
+    max-width:1100px;
+    margin:auto;
+    padding:70px 0;
+}
+
+/* main box */
+
+.box{
+    background:#ffffffdd;
+    border-radius:35px;
+    padding:55px;
+    box-shadow:0 12px 30px rgba(0,0,0,0.08);
+}
+
+/* title */
+
+.title{
+    text-align:center;
+    margin-bottom:40px;
+}
+
+.title h1{
+    font-size:52px;
+    color:#ff6fa5;
+    margin-bottom:15px;
+}
+
+.title p{
+    color:#444;
+    margin-top:10px;
+    font-size:20px;
+    line-height:1.8;
+}
+
+/* grid */
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:25px;
+}
+
+/* card */
+
+.card{
+    background:#fff;
+    border-radius:25px;
+    padding:30px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.05);
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:scale(1.03);
+}
+
+.card h3{
+    font-size:24px;
+    margin-bottom:15px;
+    color:#ff5f98;
+}
+
+.card p{
+    color:#333;
+    font-size:18px;
+    line-height:1.9;
+}
+
+/* button */
+
+.btn{
+    display:inline-block;
+    margin-top:18px;
+    padding:12px 20px;
+    border-radius:18px;
+    background:#ffafcc;
+    color:#fff;
+    font-size:16px;
+    font-weight:600;
+    border:none;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.btn:hover{
+    background:#ff78ab;
+    transform:scale(1.03);
+}
+
+/* status */
+
+.status{
+    display:inline-block;
+    margin-top:15px;
+    padding:8px 16px;
+    border-radius:999px;
+    font-size:15px;
+    background:#b8e0d2;
+    color:#245b46;
+    font-weight:600;
+}
+
+/* back button */
+
+.back-btn{
+    display:inline-block;
+    margin-top:35px;
+    text-decoration:none;
+    color:#ff4f8b;
+    font-weight:600;
+    font-size:19px;
+    transition:0.3s;
+}
+
+.back-btn:hover{
+    color:#ff2f74;
+    transform:translateX(-5px);
+}
+
+/* toast */
+
+.toast{
+    position:fixed;
+    bottom:25px;
+    right:25px;
+    background:#fff;
+    padding:14px 20px;
+    border-radius:15px;
+    font-size:16px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+    opacity:0;
+    transform:translateY(15px);
+    transition:0.3s;
+}
+
+.toast.show{
+    opacity:1;
+    transform:translateY(0);
+}
+/* ================= FOOTER ================= */
+
+    footer{
+      text-align:center;
+      padding:35px;
+      background:white;
+      border-top:2px dashed #ffd5e4;
+      color:#81797d;
+      font-size:15px;
+    }
+/* responsive */
+
+@media(max-width:768px){
+
+    .grid{
+        grid-template-columns:1fr;
+    }
+
+    .title h1{
+        font-size:38px;
+    }
+
+    .title p{
+        font-size:17px;
+    }
+
+    .card h3{
+        font-size:21px;
+    }
+
+    .card p{
+        font-size:16px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="cloud c1">☁️</div>
+<div class="cloud c2">🌈</div>
+<div class="cloud c3">⭐</div>
+
+<div class="container">
+
+    <div class="box">
+
+        <div class="title">
+            <h1>Our Contact</h1>
+
+            <p>
+                Let's journey through the world of stories together! 📚✨
+            </p>
+        </div>
+
+        <div class="grid">
+
+            <div class="card">
+                <h3>📍 Address</h3>
+
+                <p>
+                    ........................................
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>📞 Phone Number</h3>
+
+                <p id="phone">
+                    +62 812 3456 7890
+                </p>
+
+                <button class="btn" onclick="copyText('phone')">
+                    Call Us Later!
+                </button>
+            </div>
+
+            <div class="card">
+                <h3>⏰ Opening Hours</h3>
+
+                <p>
+                    Monday - Friday : 08.00 - 16.00 <br>
+                    Saturday : 09.00 - 14.00 <br>
+                    Sunday : CLOSED
+                </p>
+
+                <span class="status" id="status">
+                    checking...
+                </span>
+            </div>
+
+            <div class="card">
+                <h3>📧 Email</h3>
+
+                <p id="email">
+                    hello@ceritakulibrary.com
+                </p>
+
+                <button class="btn" onclick="copyText('email')">
+                    Please, Do Not Spam!
+                </button>
+            </div>
+
+        </div>
+
+        <a href="index.html" class="back-btn">
+            ← Back to Home
+        </a>
+
+    </div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- FOOTER -->
+
+  <footer>
+    ✨ CeritaKu Library - Building Bright Little Minds ✨
+  </footer>
+<script>
+
+function copyText(id){
+
+    const text = document.getElementById(id).innerText;
+
+    navigator.clipboard.writeText(text);
+
+    showToast("Copied Successfully! 🎉");
+}
+
+function showToast(msg){
+
+    const toast = document.getElementById("toast");
+
+    toast.innerText = msg;
+
+    toast.classList.add("show");
+
+    setTimeout(()=>{
+        toast.classList.remove("show");
+    },2000);
+}
+
+/* status buka */
+
+function checkStatus(){
+
+    const now = new Date();
+
+    const day = now.getDay();
+
+    const hour = now.getHours();
+
+    let el = document.getElementById("status");
+
+    if(day >= 1 && day <= 5 && hour >= 8 && hour < 16){
+
+        el.innerText = "We are OPEN! 📖";
+
+    } else {
+
+        el.innerText = "Sorry, We are CLOSED! 😴";
+    }
+}
+
+checkStatus();
+
+</script>
+
+</body>
+</html>

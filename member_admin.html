@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Panel — CeritaKu Library</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Baloo+2:wght@700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+body{background:#fff9fc;min-height:100vh;animation:fadeIn 0.6s ease;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+
+/* HEADER */
+.header{background:linear-gradient(135deg,#ff6fa5,#ffb347);padding:24px 40px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;box-shadow:0 4px 20px rgba(255,111,165,0.3);}
+.header-left{display:flex;align-items:center;gap:14px;}
+.header-logo{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:26px;color:white;}
+.header-sub{font-size:13px;color:rgba(255,255,255,0.85);font-weight:500;}
+.header-badge{background:rgba(255,255,255,0.25);border-radius:20px;padding:6px 16px;font-size:13px;font-weight:600;color:white;border:1.5px solid rgba(255,255,255,0.4);}
+.back-btn{background:rgba(255,255,255,0.2);border:1.5px solid rgba(255,255,255,0.5);color:white;padding:10px 20px;border-radius:30px;font-size:14px;font-weight:600;cursor:pointer;font-family:'Poppins',sans-serif;transition:0.3s;text-decoration:none;}
+.back-btn:hover{background:rgba(255,255,255,0.35);}
+
+/* CONTENT */
+.content{max-width:1200px;margin:0 auto;padding:40px 24px;}
+
+/* STATS */
+.stats-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:18px;margin-bottom:36px;}
+.stat-card{border-radius:22px;padding:24px 20px;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,0.07);transition:0.3s;}
+.stat-card:hover{transform:translateY(-4px);}
+.stat-card:nth-child(1){background:#ffe66d;}
+.stat-card:nth-child(2){background:#ffcad4;}
+.stat-card:nth-child(3){background:#7fd8ff;}
+.stat-card:nth-child(4){background:#95f2c3;}
+.stat-num{font-size:38px;font-weight:700;color:#444;line-height:1;}
+.stat-label{font-size:13px;color:#666;margin-top:6px;font-weight:500;}
+.stat-icon{font-size:28px;margin-bottom:8px;}
+
+/* TOOLBAR */
+.toolbar{background:white;border-radius:20px;padding:20px 24px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;box-shadow:0 6px 20px rgba(0,0,0,0.06);margin-bottom:24px;}
+.search-wrap{flex:1;min-width:220px;display:flex;align-items:center;gap:10px;background:#f7f7f7;border-radius:50px;padding:10px 18px;}
+.search-wrap input{border:none;background:none;outline:none;font-size:14px;font-family:'Poppins',sans-serif;color:#444;width:100%;}
+.filter-select{padding:10px 16px;border:2px solid #f0f0f0;border-radius:50px;font-size:13px;font-family:'Poppins',sans-serif;color:#555;outline:none;background:white;cursor:pointer;transition:0.3s;}
+.filter-select:focus{border-color:#ff9fc5;}
+.export-btn{padding:10px 22px;background:#ff6fa5;color:white;border:none;border-radius:50px;font-size:14px;font-weight:600;cursor:pointer;font-family:'Poppins',sans-serif;transition:0.3s;white-space:nowrap;}
+.export-btn:hover{background:#ff4f8b;transform:translateY(-2px);}
+.clear-btn{padding:10px 22px;background:#ffe0e8;color:#ff4f8b;border:none;border-radius:50px;font-size:14px;font-weight:600;cursor:pointer;font-family:'Poppins',sans-serif;transition:0.3s;white-space:nowrap;}
+.clear-btn:hover{background:#ffcad4;}
+
+/* TABLE */
+.table-wrap{background:white;border-radius:24px;box-shadow:0 8px 28px rgba(0,0,0,0.07);overflow:hidden;}
+.table-header{padding:20px 28px;border-bottom:2px solid #f5f5f5;display:flex;align-items:center;justify-content:space-between;}
+.table-header h3{font-size:18px;color:#444;font-weight:600;}
+.count-badge{background:#fff0f5;color:#ff4f8b;font-size:13px;font-weight:600;padding:5px 14px;border-radius:20px;}
+table{width:100%;border-collapse:collapse;}
+th{background:#fff8fc;padding:14px 18px;text-align:left;font-size:12px;font-weight:700;color:#ff6fa5;text-transform:uppercase;letter-spacing:0.8px;border-bottom:2px solid #f5eff9;}
+td{padding:14px 18px;font-size:13px;color:#555;border-bottom:1px solid #f9f0f5;vertical-align:middle;}
+tr:last-child td{border-bottom:none;}
+tr:hover td{background:#fff5f9;}
+.member-name{font-weight:600;color:#333;font-size:14px;}
+.member-id{font-family:monospace;font-size:12px;color:#ff6fa5;background:#fff0f5;padding:3px 8px;border-radius:8px;font-weight:600;}
+.status-badge{display:inline-block;padding:4px 12px;border-radius:20px;font-size:11px;font-weight:700;}
+.status-aktif{background:#d7ffe5;color:#1a9c5a;}
+.detail-btn{background:none;border:1.5px solid #ff9fc5;color:#ff6fa5;padding:6px 14px;border-radius:20px;font-size:12px;font-weight:600;cursor:pointer;font-family:'Poppins',sans-serif;transition:0.3s;}
+.detail-btn:hover{background:#ff6fa5;color:white;}
+.delete-btn{background:none;border:1.5px solid #ffb3b3;color:#e55;padding:6px 14px;border-radius:20px;font-size:12px;font-weight:600;cursor:pointer;font-family:'Poppins',sans-serif;transition:0.3s;margin-left:6px;}
+.delete-btn:hover{background:#ff4444;color:white;border-color:#ff4444;}
+
+/* EMPTY */
+.empty-state{padding:80px 20px;text-align:center;color:#bbb;}
+.empty-state .big-icon{font-size:72px;margin-bottom:16px;}
+.empty-state p{font-size:16px;margin-bottom:8px;}
+.empty-state small{font-size:13px;}
+
+/* DETAIL MODAL */
+.modal-overlay{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.45);z-index:9999;backdrop-filter:blur(6px);overflow-y:auto;}
+.modal-box{background:white;border-radius:30px;max-width:520px;margin:40px auto;padding:40px;position:relative;box-shadow:0 20px 60px rgba(0,0,0,0.15);}
+.modal-close{position:absolute;top:18px;right:22px;background:none;border:none;font-size:22px;cursor:pointer;color:#bbb;transition:0.2s;}
+.modal-close:hover{color:#ff4f8b;}
+.modal-id{font-family:monospace;font-size:22px;font-weight:700;color:#ff4f8b;background:#fff0f5;border-radius:12px;padding:10px 18px;text-align:center;margin:12px 0 24px;}
+.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.detail-item{background:#f9f9f9;border-radius:14px;padding:14px;}
+.detail-item.full{grid-column:span 2;}
+.detail-item label{font-size:11px;font-weight:700;color:#ff9fc5;text-transform:uppercase;letter-spacing:0.6px;display:block;margin-bottom:4px;}
+.detail-item span{font-size:14px;color:#444;font-weight:500;}
+
+/* CONFIRM MODAL */
+.confirm-box{background:white;border-radius:24px;max-width:380px;margin:120px auto;padding:36px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,0.15);}
+.confirm-box h3{font-size:20px;color:#333;margin-bottom:10px;}
+.confirm-box p{color:#888;font-size:14px;line-height:1.7;margin-bottom:24px;}
+.confirm-btns{display:flex;gap:12px;justify-content:center;}
+.btn-cancel{padding:12px 24px;background:#f0f0f0;color:#666;border:none;border-radius:30px;font-size:14px;font-weight:600;cursor:pointer;font-family:'Poppins',sans-serif;transition:0.3s;}
+.btn-cancel:hover{background:#e0e0e0;}
+.btn-delete-confirm{padding:12px 24px;background:#ff4444;color:white;border:none;border-radius:30px;font-size:14px;font-weight:600;cursor:pointer;font-family:'Poppins',sans-serif;transition:0.3s;}
+.btn-delete-confirm:hover{background:#cc0000;}
+
+/* TOAST */
+.toast{position:fixed;bottom:30px;right:30px;background:#333;color:white;padding:14px 24px;border-radius:16px;font-size:14px;font-weight:500;z-index:99999;opacity:0;transform:translateY(20px);transition:0.4s;pointer-events:none;}
+.toast.show{opacity:1;transform:translateY(0);}
+.toast.success{background:#27ae60;}
+.toast.error{background:#e74c3c;}
+
+@media(max-width:700px){
+  .header{padding:18px 20px;}
+  .content{padding:24px 14px;}
+  .toolbar{gap:10px;}
+  table{font-size:12px;}
+  th,td{padding:10px 12px;}
+  .detail-grid{grid-template-columns:1fr;}
+  .detail-item.full{grid-column:span 1;}
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-left">
+    <div>
+      <div class="header-logo">📚 CeritaKu Admin</div>
+      <div class="header-sub">Panel Data Anggota Perpustakaan</div>
+    </div>
+  </div>
+  <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+    <div class="header-badge" id="headerCount">Memuat data...</div>
+    <a href="index.html" class="back-btn">← Kembali ke Website</a>
+  </div>
+</div>
+
+<!-- CONTENT -->
+<div class="content">
+
+  <!-- STATS -->
+  <div class="stats-row" id="statsRow">
+    <div class="stat-card"><div class="stat-icon">👥</div><div class="stat-num" id="statTotal">0</div><div class="stat-label">Total Anggota</div></div>
+    <div class="stat-card"><div class="stat-icon">📅</div><div class="stat-num" id="statToday">0</div><div class="stat-label">Daftar Hari Ini</div></div>
+    <div class="stat-card"><div class="stat-icon">👧</div><div class="stat-num" id="statPerempuan">0</div><div class="stat-label">Perempuan</div></div>
+    <div class="stat-card"><div class="stat-icon">👦</div><div class="stat-num" id="statLakilaki">0</div><div class="stat-label">Laki-laki</div></div>
+  </div>
+
+  <!-- TOOLBAR -->
+  <div class="toolbar">
+    <div class="search-wrap">
+      <span>🔍</span>
+      <input type="text" id="searchInput" placeholder="Cari nama, nomor anggota, atau telepon..." oninput="renderTable()">
+    </div>
+    <select class="filter-select" id="filterJK" onchange="renderTable()">
+      <option value="">Semua Jenis Kelamin</option>
+      <option>Laki-laki</option>
+      <option>Perempuan</option>
+    </select>
+    <select class="filter-select" id="filterKelas" onchange="renderTable()">
+      <option value="">Semua Kelas</option>
+      <option>TK / PAUD (4-5 tahun)</option>
+      <option>Kelas 1 SD (6 tahun)</option>
+      <option>Kelas 2 SD (7 tahun)</option>
+      <option>Kelas 3 SD (8 tahun)</option>
+      <option>Kelas 4 SD (9 tahun)</option>
+      <option>Kelas 5 SD (10 tahun)</option>
+      <option>Kelas 6 SD (11 tahun)</option>
+      <option>SMP (12-14 tahun)</option>
+      <option>SMA (15-17 tahun)</option>
+      <option>Dewasa (18+ tahun)</option>
+    </select>
+    <button class="export-btn" onclick="exportCSV()">⬇️ Export CSV</button>
+    <button class="clear-btn" onclick="openClearAll()">🗑️ Hapus Semua</button>
+  </div>
+
+  <!-- TABLE -->
+  <div class="table-wrap">
+    <div class="table-header">
+      <h3>Data Anggota</h3>
+      <span class="count-badge" id="countBadge">0 anggota</span>
+    </div>
+    <div id="tableContainer"></div>
+  </div>
+</div>
+
+<!-- DETAIL MODAL -->
+<div class="modal-overlay" id="detailModal" onclick="closeDetail(event)">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeDetailModal()">✕</button>
+    <h3 style="font-size:22px;color:#ff4f8b;margin-bottom:4px;">🪪 Detail Anggota</h3>
+    <div class="modal-id" id="detailID"></div>
+    <div class="detail-grid" id="detailGrid"></div>
+  </div>
+</div>
+
+<!-- CONFIRM DELETE ALL -->
+<div class="modal-overlay" id="confirmModal" onclick="closeConfirm(event)">
+  <div class="confirm-box">
+    <div style="font-size:52px;margin-bottom:12px;">⚠️</div>
+    <h3>Hapus Semua Data?</h3>
+    <p>Tindakan ini akan menghapus <strong>seluruh data anggota</strong> secara permanen dan tidak bisa dibatalkan.</p>
+    <div class="confirm-btns">
+      <button class="btn-cancel" onclick="closeConfirmModal()">Batal</button>
+      <button class="btn-delete-confirm" onclick="clearAllData()">Ya, Hapus Semua</button>
+    </div>
+  </div>
+</div>
+
+<!-- CONFIRM DELETE ONE -->
+<div class="modal-overlay" id="confirmOneModal" onclick="closeConfirmOne(event)">
+  <div class="confirm-box">
+    <div style="font-size:52px;margin-bottom:12px;">🗑️</div>
+    <h3>Hapus Anggota Ini?</h3>
+    <p id="confirmOneName" style="color:#ff6fa5;font-weight:600;font-size:16px;margin-bottom:8px;"></p>
+    <p>Data anggota ini akan dihapus secara permanen.</p>
+    <div class="confirm-btns">
+      <button class="btn-cancel" onclick="closeConfirmOneModal()">Batal</button>
+      <button class="btn-delete-confirm" onclick="deleteConfirmed()">Ya, Hapus</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+let allMembers = [];
+let deleteTargetID = null;
+
+function loadMembers() {
+  try {
+    allMembers = JSON.parse(localStorage.getItem('ceritaku_members') || '[]');
+  } catch(e) {
+    allMembers = [];
+  }
+}
+
+function saveMembers() {
+  localStorage.setItem('ceritaku_members', JSON.stringify(allMembers));
+}
+
+function updateStats() {
+  const total = allMembers.length;
+  const today = new Date().toLocaleDateString('id-ID', {dateStyle:'long'});
+  const todayCount = allMembers.filter(m => m.tanggal_daftar && m.tanggal_daftar.includes(today.split(' ')[0])).length;
+  const perempuan = allMembers.filter(m => m.jenis_kelamin === 'Perempuan').length;
+  const lakilaki = allMembers.filter(m => m.jenis_kelamin === 'Laki-laki').length;
+
+  document.getElementById('statTotal').textContent = total;
+  document.getElementById('statToday').textContent = todayCount;
+  document.getElementById('statPerempuan').textContent = perempuan;
+  document.getElementById('statLakilaki').textContent = lakilaki;
+  document.getElementById('headerCount').textContent = `${total} Anggota`;
+}
+
+function getFiltered() {
+  const q = document.getElementById('searchInput').value.toLowerCase();
+  const jk = document.getElementById('filterJK').value;
+  const kelas = document.getElementById('filterKelas').value;
+
+  return allMembers.filter(m => {
+    const matchQ = !q || (m.nama||'').toLowerCase().includes(q)
+      || (m.id||'').toLowerCase().includes(q)
+      || (m.telepon||'').includes(q)
+      || (m.nama_ortu||'').toLowerCase().includes(q);
+    const matchJK = !jk || m.jenis_kelamin === jk;
+    const matchKelas = !kelas || m.kelas === kelas;
+    return matchQ && matchJK && matchKelas;
+  });
+}
+
+function renderTable() {
+  const filtered = getFiltered();
+  const container = document.getElementById('tableContainer');
+  document.getElementById('countBadge').textContent = `${filtered.length} anggota`;
+
+  if (allMembers.length === 0) {
+    container.innerHTML = `<div class="empty-state">
+      <div class="big-icon">📭</div>
+      <p style="font-size:18px;font-weight:600;color:#bbb;">Belum ada data anggota</p>
+      <small>Data akan muncul setelah ada yang mendaftar melalui website CeritaKu Library</small>
+    </div>`;
+    return;
+  }
+
+  if (filtered.length === 0) {
+    container.innerHTML = `<div class="empty-state">
+      <div class="big-icon">🔍</div>
+      <p style="font-size:18px;font-weight:600;color:#bbb;">Tidak ada hasil</p>
+      <small>Coba kata kunci yang berbeda</small>
+    </div>`;
+    return;
+  }
+
+  const rows = filtered.map(m => `
+    <tr>
+      <td><span class="member-id">${m.id||'-'}</span></td>
+      <td><div class="member-name">${m.nama||'-'}</div><div style="font-size:11px;color:#aaa;margin-top:2px;">${m.kelas||''}</div></td>
+      <td>${m.jenis_kelamin||'-'}</td>
+      <td>${m.nama_ortu||'-'}</td>
+      <td>${m.telepon||'-'}</td>
+      <td>${m.tanggal_daftar||'-'}</td>
+      <td><span class="status-badge status-aktif">✅ Aktif</span></td>
+      <td>
+        <button class="detail-btn" onclick="showDetail('${m.id}')">Detail</button>
+        <button class="delete-btn" onclick="openDeleteOne('${m.id}')">Hapus</button>
+      </td>
+    </tr>
+  `).join('');
+
+  container.innerHTML = `<div style="overflow-x:auto;">
+    <table>
+      <thead>
+        <tr>
+          <th>No. Anggota</th>
+          <th>Nama Anak</th>
+          <th>Jenis Kelamin</th>
+          <th>Nama Ortu/Wali</th>
+          <th>Telepon</th>
+          <th>Tanggal Daftar</th>
+          <th>Status</th>
+          <th>Aksi</th>
+        </tr>
+      </thead>
+      <tbody>${rows}</tbody>
+    </table>
+  </div>`;
+}
+
+function showDetail(id) {
+  const m = allMembers.find(x => x.id === id);
+  if (!m) return;
+
+  document.getElementById('detailID').textContent = m.id;
+  document.getElementById('detailGrid').innerHTML = `
+    <div class="detail-item full"><label>Nama Lengkap Anak</label><span>${m.nama||'-'}</span></div>
+    <div class="detail-item"><label>Tanggal Lahir</label><span>${m.tgl_lahir||'-'}</span></div>
+    <div class="detail-item"><label>Jenis Kelamin</label><span>${m.jenis_kelamin||'-'}</span></div>
+    <div class="detail-item full"><label>Kelas / Usia</label><span>${m.kelas||'-'}</span></div>
+    <div class="detail-item full"><label>Nama Orang Tua / Wali</label><span>${m.nama_ortu||'-'}</span></div>
+    <div class="detail-item"><label>No. Telepon / WA</label><span>${m.telepon||'-'}</span></div>
+    <div class="detail-item"><label>Email</label><span>${m.email||'-'}</span></div>
+    <div class="detail-item full"><label>Alamat</label><span>${m.alamat||'-'}</span></div>
+    <div class="detail-item full"><label>Tanggal Daftar</label><span>${m.tanggal_daftar||'-'}</span></div>
+  `;
+  document.getElementById('detailModal').style.display = 'block';
+  document.body.style.overflow = 'hidden';
+}
+
+function closeDetail(e) { if (e.target === document.getElementById('detailModal')) closeDetailModal(); }
+function closeDetailModal() { document.getElementById('detailModal').style.display = 'none'; document.body.style.overflow = ''; }
+
+function openDeleteOne(id) {
+  deleteTargetID = id;
+  const m = allMembers.find(x => x.id === id);
+  document.getElementById('confirmOneName').textContent = m ? m.nama : '';
+  document.getElementById('confirmOneModal').style.display = 'block';
+  document.body.style.overflow = 'hidden';
+}
+function closeConfirmOne(e) { if (e.target === document.getElementById('confirmOneModal')) closeConfirmOneModal(); }
+function closeConfirmOneModal() { document.getElementById('confirmOneModal').style.display = 'none'; document.body.style.overflow = ''; deleteTargetID = null; }
+
+function deleteConfirmed() {
+  if (!deleteTargetID) return;
+  allMembers = allMembers.filter(m => m.id !== deleteTargetID);
+  saveMembers();
+  closeConfirmOneModal();
+  updateStats();
+  renderTable();
+  showToast('🗑️ Anggota berhasil dihapus', 'error');
+}
+
+function openClearAll() {
+  document.getElementById('confirmModal').style.display = 'block';
+  document.body.style.overflow = 'hidden';
+}
+function closeConfirm(e) { if (e.target === document.getElementById('confirmModal')) closeConfirmModal(); }
+function closeConfirmModal() { document.getElementById('confirmModal').style.display = 'none'; document.body.style.overflow = ''; }
+
+function clearAllData() {
+  localStorage.removeItem('ceritaku_members');
+  allMembers = [];
+  closeConfirmModal();
+  updateStats();
+  renderTable();
+  showToast('🗑️ Semua data berhasil dihapus', 'error');
+}
+
+function exportCSV() {
+  const data = getFiltered();
+  if (data.length === 0) { showToast('⚠️ Tidak ada data untuk diekspor', ''); return; }
+
+  const headers = ['No. Anggota','Nama Anak','Tgl Lahir','Jenis Kelamin','Kelas','Nama Ortu/Wali','Telepon','Email','Alamat','Tanggal Daftar','Status'];
+  const rows = data.map(m => [
+    m.id, m.nama, m.tgl_lahir, m.jenis_kelamin, m.kelas,
+    m.nama_ortu, m.telepon, m.email, `"${(m.alamat||'').replace(/"/g,'""')}"`,
+    m.tanggal_daftar, m.status||'Aktif'
+  ].join(','));
+
+  const csv = [headers.join(','), ...rows].join('\n');
+  const blob = new Blob(['\uFEFF' + csv], {type:'text/csv;charset=utf-8;'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `anggota_ceritaku_${new Date().toISOString().slice(0,10)}.csv`;
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast(`✅ ${data.length} data berhasil diekspor!`, 'success');
+}
+
+function showToast(msg, type) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'toast show' + (type ? ' ' + type : '');
+  setTimeout(() => { t.className = 'toast'; }, 3000);
+}
+
+// INIT
+loadMembers();
+updateStats();
+renderTable();
+
+// Auto refresh jika tab kembali aktif
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden) { loadMembers(); updateStats(); renderTable(); }
+});
+</script>
+</body>
+</html>
